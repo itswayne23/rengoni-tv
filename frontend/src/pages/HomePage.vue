@@ -203,7 +203,7 @@ function onGridMouseMove(e: MouseEvent) {
               </template>
               <template v-else>
                 Stories That Bring
-                <span class="bg-gradient-to-r from-rengoni-crimson via-[#8B2CF5] to-[#D48806] bg-clip-text text-transparent animate-gradient-shimmer">
+                <span class="italic font-semibold bg-gradient-to-r from-rengoni-crimson via-[#8B2CF5] to-[#D48806] bg-clip-text text-transparent animate-gradient-shimmer">
                   Assamese Households
                 </span>
                 Together.
@@ -265,7 +265,7 @@ function onGridMouseMove(e: MouseEvent) {
 
     <!-- Kinetic Broadcast Cultural Marquee -->
     <div class="bg-[#131024] text-[#EFEAF8] py-3.5 overflow-hidden border-b border-[#2A2246]">
-      <div class="animate-marquee flex items-center gap-8 text-xs font-semibold uppercase tracking-[0.2em]">
+      <div class="animate-marquee font-broadcast flex items-center gap-8 text-xs font-semibold uppercase tracking-[0.22em]">
         <template v-for="loop in 2" :key="loop">
           <span
             v-for="item in marqueeItems"

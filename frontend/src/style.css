@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Outfit", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-serif: "Fraunces", "Noto Sans Bengali", Georgia, serif;
+  --font-broadcast: "Space Grotesk", "Outfit", system-ui, sans-serif;
 
   --color-rengoni-crimson: #E50949;
   --color-rengoni-crimson-dark: #C2053D;
@@ -17,6 +18,15 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+.font-serif {
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+
+.font-broadcast {
+  font-family: var(--font-broadcast);
 }
 
 /* Linear/Stripe-Inspired Grid Spotlight Card Glow */
