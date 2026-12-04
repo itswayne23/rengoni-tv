@@ -36,7 +36,7 @@ function onMouseLeave() {
     @mousemove="onMouseMove"
     @mouseleave="onMouseLeave"
     :style="tiltStyle"
-    class="group relative glass-panel rounded-2xl overflow-hidden hover:shadow-2xl hover:border-rengoni-crimson/40 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] flex flex-col will-change-transform"
+    class="spotlight-card group relative glass-panel rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] flex flex-col will-change-transform"
   >
     <!-- Animated Top Broadcast Spectrum Bar -->
     <div

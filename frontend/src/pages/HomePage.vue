@@ -95,6 +95,15 @@ function jumpToGenre(slug: string) {
   selectedCategory.value = slug
   document.getElementById('all-programmes')?.scrollIntoView({ behavior: 'smooth' })
 }
+
+function onGridMouseMove(e: MouseEvent) {
+  const grid = e.currentTarget as HTMLElement
+  grid.querySelectorAll<HTMLElement>('.spotlight-card').forEach((card) => {
+    const r = card.getBoundingClientRect()
+    card.style.setProperty('--grid-mx', `${e.clientX - r.left}px`)
+    card.style.setProperty('--grid-my', `${e.clientY - r.top}px`)
+  })
+}
 </script>
 
 <template>
@@ -499,7 +508,10 @@ function jumpToGenre(slug: string) {
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div
+              @mousemove="onGridMouseMove"
+              class="spotlight-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
               <div v-for="(programme, idx) in tvSerials" :key="programme.id" v-assemble="idx">
                 <ProgrammeCard :programme="programme" />
               </div>
@@ -524,7 +536,10 @@ function jumpToGenre(slug: string) {
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div
+              @mousemove="onGridMouseMove"
+              class="spotlight-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
               <div v-for="(programme, idx) in realityShows" :key="programme.id" v-assemble="idx">
                 <ProgrammeCard :programme="programme" />
               </div>

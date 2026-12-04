@@ -19,6 +19,38 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Linear/Stripe-Inspired Grid Spotlight Card Glow */
+.spotlight-card {
+  position: relative;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(
+    420px circle at var(--grid-mx, -500px) var(--grid-my, -500px),
+    rgba(229, 9, 73, 0.45),
+    rgba(245, 184, 46, 0.25) 40%,
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.spotlight-grid:hover .spotlight-card::before {
+  opacity: 1;
+}
+
 /* Smooth & Springy Scroll Reveal System */
 .reveal {
   opacity: 0;
