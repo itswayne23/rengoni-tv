@@ -13,21 +13,86 @@ defineProps<{
 
 const { isAssamese } = useLocale()
 
-const spotlightShows = computed(() => {
-  const slugs = [
-    'beharbari-outpost',
-    'deuta',
-    'bal-krishna',
-    'grihini-superstar-season-2',
-  ]
-  return slugs
-    .map((s) => programmes.find((p) => p.slug === s))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p))
-})
+interface HeroSpotlightItem {
+  id: number
+  title: string
+  categoryName: string
+  airSchedule: string
+  posterUrl: string
+  to: string
+}
+
+// Exact 8 hero banner shows in exact order from rengonitv.com
+const spotlightShows: HeroSpotlightItem[] = [
+  {
+    id: 1,
+    title: 'Bal Krishna',
+    categoryName: 'TV Serials • Devotional',
+    airSchedule: 'Mon–Sat • 6:00 PM & 9:00 PM',
+    posterUrl: 'https://rengonitv.com/wp-content/uploads/2026/11/Bal_Krishna.jpg.jpeg',
+    to: '/programmes/bal-krishna',
+  },
+  {
+    id: 2,
+    title: 'Beharbari Outpost',
+    categoryName: 'TV Serials • Comedy',
+    airSchedule: 'Mon–Sat • 8:00 PM & 11:00 PM',
+    posterUrl: 'https://rengonitv.com/wp-content/uploads/2026/11/BOP.jpg.jpeg',
+    to: '/programmes/beharbari-outpost',
+  },
+  {
+    id: 3,
+    title: 'Deuta',
+    categoryName: 'TV Serials • Family Drama',
+    airSchedule: 'Mon–Sat • 7:30 PM & 11:30 PM',
+    posterUrl: 'https://rengonitv.com/wp-content/uploads/2026/11/Deuta.jpg.jpeg',
+    to: '/programmes/deuta',
+  },
+  {
+    id: 4,
+    title: 'Chandmarir Chandini',
+    categoryName: 'TV Serials • Drama',
+    airSchedule: 'Mon–Sat • 7:00 PM & 10:00 PM',
+    posterUrl: 'https://rengonitv.com/wp-content/uploads/2026/11/Chandmarir_Chandini.jpg.jpeg',
+    to: '/programmes/chandmarir-chandini',
+  },
+  {
+    id: 5,
+    title: 'Mor Paakghor Mor Xuwaad S2',
+    categoryName: 'Reality Shows • Culinary',
+    airSchedule: 'Coming Soon • Rengoni TV',
+    posterUrl: 'https://rengonitv.com/wp-content/uploads/2026/02/kitchen.jpg.jpeg',
+    to: '/programmes',
+  },
+  {
+    id: 6,
+    title: 'Ekuki Torar Puhor',
+    categoryName: 'TV Serials • Drama',
+    airSchedule: 'Mon–Sat • 6:30 PM & 9:30 PM',
+    posterUrl: 'https://rengonitv.com/wp-content/uploads/2026/11/Ekuki_Tora.jpg.jpeg',
+    to: '/programmes/ekuki-torar-puhor',
+  },
+  {
+    id: 7,
+    title: 'Jonaki',
+    categoryName: 'TV Serials • Drama',
+    airSchedule: 'Mon–Sat • 8:30 PM & 10:30 PM',
+    posterUrl: 'https://rengonitv.com/wp-content/uploads/2026/11/Junaki.jpg.jpeg',
+    to: '/programmes/jonaki',
+  },
+  {
+    id: 8,
+    title: 'Naach: The Kids Battle S3',
+    categoryName: 'Reality Shows • Dance',
+    airSchedule: 'Coming Soon • Rengoni TV',
+    posterUrl: 'https://rengonitv.com/wp-content/uploads/2026/11/Naach.jpg.jpeg',
+    to: '/programmes/naach',
+  },
+]
 
 const activeIdx = ref(0)
 const isPaused = ref(false)
-const activeShow = computed(() => spotlightShows.value[activeIdx.value] ?? spotlightShows.value[0])
+const activeShow = computed(() => spotlightShows[activeIdx.value] ?? spotlightShows[0])
 
 const INTERVAL_MS = 4200
 let timer: ReturnType<typeof setInterval> | null = null
@@ -35,8 +100,8 @@ let timer: ReturnType<typeof setInterval> | null = null
 function startTimer() {
   stopTimer()
   timer = setInterval(() => {
-    if (isPaused.value || spotlightShows.value.length <= 1) return
-    activeIdx.value = (activeIdx.value + 1) % spotlightShows.value.length
+    if (isPaused.value || spotlightShows.length <= 1) return
+    activeIdx.value = (activeIdx.value + 1) % spotlightShows.length
   }, INTERVAL_MS)
 }
 
@@ -63,7 +128,7 @@ onUnmounted(stopTimer)
       transform: `perspective(1200px) rotateY(${(parallaxX * 0.22).toFixed(2)}deg) rotateX(${(-parallaxY * 0.22).toFixed(2)}deg)`,
     }"
   >
-    <!-- 1. Interactive Auto-Cycling 3D Spotlight Show Stage -->
+    <!-- 1. Interactive Auto-Cycling 3D Spotlight Show Stage (8 Official Hero Shows) -->
     <div
       v-reveal="{ delay: 140, variant: 'right' }"
       @mouseenter="isPaused = true"
@@ -75,7 +140,7 @@ onUnmounted(stopTimer)
       <Transition name="page-fade" mode="out-in">
         <div v-if="activeShow" :key="activeShow.id" class="group">
           <RouterLink
-            :to="`/programmes/${activeShow.slug}`"
+            :to="activeShow.to"
             class="block relative rounded-xl overflow-hidden bg-slate-900 aspect-video shadow-md"
           >
             <img
@@ -111,7 +176,7 @@ onUnmounted(stopTimer)
         </div>
       </Transition>
 
-      <!-- Interactive Highlighted Show Switcher Thumbnails (2x2 on mobile, 4-col on sm+) -->
+      <!-- Interactive Highlighted Show Switcher Thumbnails (8 Official Hero Shows) -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <button
           v-for="(show, idx) in spotlightShows"
