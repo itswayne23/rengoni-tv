@@ -21,6 +21,7 @@ import { useLocale } from '@/composables/useLocale'
 import { announcements, categories, documents, programmes } from '@/data/broadcasterData'
 
 const { isAssamese } = useLocale()
+const brandLogoSrc = `${import.meta.env.BASE_URL}images/rengoni-logo.png`
 
 const selectedCategory = ref<string>('all')
 const searchQuery = ref<string>('')
@@ -118,7 +119,50 @@ function jumpToGenre(slug: string) {
         }"
       />
 
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16 space-y-10 lg:space-y-12">
+        <!-- Full-Width Animated Rengoni Brand Prism Glass Banner -->
+        <div
+          v-reveal="{ delay: 20, variant: 'bounce' }"
+          class="relative rounded-2xl p-[1.5px] overflow-hidden shadow-lg"
+        >
+          <div
+            class="pointer-events-none absolute -inset-[100%] bg-[conic-gradient(from_0deg,#E50949,#8B2CF5,#F5B82E,#E50949)] animate-spin-slow opacity-70"
+          />
+          <div class="relative overflow-hidden rounded-[14px] glass-panel px-6 py-4 sm:px-8 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div
+              class="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/75 to-transparent animate-light-sweep"
+            />
+            <div class="flex items-center gap-4 sm:gap-5 relative z-10">
+              <div class="animate-soft-bounce shrink-0">
+                <img
+                  :src="brandLogoSrc"
+                  alt="Rengoni TV Brand Emblem"
+                  class="h-12 sm:h-14 w-auto object-contain drop-shadow-sm"
+                />
+              </div>
+              <div class="border-l border-slate-300/80 pl-4 sm:pl-5">
+                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-rengoni-crimson">
+                  {{ isAssamese ? 'ৰেঙণি টিভি • অসম' : 'Rengoni TV • Assam' }}
+                </p>
+                <p class="text-sm sm:text-base font-semibold text-[#181326] mt-0.5">
+                  {{
+                    isAssamese
+                      ? '৩ জুন ২০১৩ ৰ পৰা অসমীয়া মনোৰঞ্জনৰ সম্প্ৰচাৰ'
+                      : 'Assamese General Entertainment Since 3 June 2013'
+                  }}
+                </p>
+              </div>
+            </div>
+
+            <div class="relative z-10 flex items-center gap-3 text-xs font-semibold text-[#575068]">
+              <span class="px-3 py-1.5 rounded-full bg-white/80 border border-[#E7DFD3]">
+                {{ isAssamese ? 'এ এম টেলিভিছন প্ৰাইভেট লিমিটেড' : 'A M Television Pvt. Ltd. • Guwahati' }}
+              </span>
+              <Sparkles class="w-5 h-5 text-amber-600 shrink-0 hidden md:block animate-pulse" />
+            </div>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <!-- Left Editorial Column (Sliding Entrance + Gamosa Accent + Quick-Jump Chips) -->
           <div class="lg:col-span-6 space-y-6">

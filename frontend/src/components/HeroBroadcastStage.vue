@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { ArrowRight, Calendar, Sparkles } from '@lucide/vue'
+import { ArrowRight, Calendar } from '@lucide/vue'
 import AnimatedCounter from '@/components/AnimatedCounter.vue'
 import { programmes } from '@/data/broadcasterData'
 import { useLocale } from '@/composables/useLocale'
@@ -12,7 +12,6 @@ defineProps<{
 }>()
 
 const { isAssamese } = useLocale()
-const brandLogoSrc = `${import.meta.env.BASE_URL}images/rengoni-logo.png`
 
 const spotlightShows = computed(() => {
   const slugs = [
@@ -37,47 +36,7 @@ const activeShow = computed(() => spotlightShows.value[activeIdx.value] ?? spotl
       transform: `perspective(1200px) rotateY(${(parallaxX * 0.22).toFixed(2)}deg) rotateX(${(-parallaxY * 0.22).toFixed(2)}deg)`,
     }"
   >
-    <!-- 1. Animated Rengoni Brand Prism Glass Header Card -->
-    <div
-      v-reveal="{ delay: 60, variant: 'bounce' }"
-      class="relative rounded-2xl p-[1.5px] overflow-hidden shadow-lg"
-    >
-      <!-- Rotating Conic Prism Halo -->
-      <div
-        class="pointer-events-none absolute -inset-[100%] bg-[conic-gradient(from_0deg,#E50949,#8B2CF5,#F5B82E,#E50949)] animate-spin-slow opacity-70"
-      />
-      <div class="relative overflow-hidden rounded-[14px] glass-panel px-5 py-4 flex items-center justify-between gap-4">
-        <!-- Periodic Diagonal Light Sweep -->
-        <div
-          class="pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/75 to-transparent animate-light-sweep"
-        />
-        <div class="flex items-center gap-4 relative z-10">
-          <div class="animate-soft-bounce shrink-0">
-            <img
-              :src="brandLogoSrc"
-              alt="Rengoni TV Brand Emblem"
-              class="h-11 sm:h-12 w-auto object-contain drop-shadow-sm"
-            />
-          </div>
-          <div class="border-l border-slate-300/80 pl-4">
-            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-rengoni-crimson">
-              {{ isAssamese ? 'ৰেঙণি টিভি • অসম' : 'Rengoni TV • Assam' }}
-            </p>
-            <p class="text-xs sm:text-sm font-medium text-slate-700 mt-0.5">
-              {{
-                isAssamese
-                  ? '৩ জুন ২০১৩ ৰ পৰা অসমীয়া মনোৰঞ্জনৰ সম্প্ৰচাৰ'
-                  : 'Assamese General Entertainment Since 3 June 2013'
-              }}
-            </p>
-          </div>
-        </div>
-
-        <Sparkles class="w-5 h-5 text-amber-600 shrink-0 relative z-10 hidden sm:block animate-pulse" />
-      </div>
-    </div>
-
-    <!-- 2. Interactive 3D Spotlight Show Stage -->
+    <!-- 1. Interactive 3D Spotlight Show Stage -->
     <div
       v-reveal="{ delay: 140, variant: 'right' }"
       class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4"
