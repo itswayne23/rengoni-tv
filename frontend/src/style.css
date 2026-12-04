@@ -182,6 +182,19 @@ html {
   animation: rgSpinSlow 14s linear infinite;
 }
 
+@keyframes rgSpotlightProgress {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-spotlight-progress {
+  animation: rgSpotlightProgress 4.2s linear forwards;
+}
+
 .animate-float-slow {
   animation: rgFloatSlow 5.5s ease-in-out infinite;
 }

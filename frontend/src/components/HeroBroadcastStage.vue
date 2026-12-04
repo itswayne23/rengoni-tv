@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import { ArrowRight, Calendar } from '@lucide/vue'
 import AnimatedCounter from '@/components/AnimatedCounter.vue'
@@ -26,7 +26,34 @@ const spotlightShows = computed(() => {
 })
 
 const activeIdx = ref(0)
+const isPaused = ref(false)
 const activeShow = computed(() => spotlightShows.value[activeIdx.value] ?? spotlightShows.value[0])
+
+const INTERVAL_MS = 4200
+let timer: ReturnType<typeof setInterval> | null = null
+
+function startTimer() {
+  stopTimer()
+  timer = setInterval(() => {
+    if (isPaused.value || spotlightShows.value.length <= 1) return
+    activeIdx.value = (activeIdx.value + 1) % spotlightShows.value.length
+  }, INTERVAL_MS)
+}
+
+function stopTimer() {
+  if (timer !== null) {
+    clearInterval(timer)
+    timer = null
+  }
+}
+
+function selectShow(idx: number) {
+  activeIdx.value = idx
+  startTimer()
+}
+
+onMounted(startTimer)
+onUnmounted(stopTimer)
 </script>
 
 <template>
@@ -36,9 +63,13 @@ const activeShow = computed(() => spotlightShows.value[activeIdx.value] ?? spotl
       transform: `perspective(1200px) rotateY(${(parallaxX * 0.22).toFixed(2)}deg) rotateX(${(-parallaxY * 0.22).toFixed(2)}deg)`,
     }"
   >
-    <!-- 1. Interactive 3D Spotlight Show Stage -->
+    <!-- 1. Interactive Auto-Cycling 3D Spotlight Show Stage -->
     <div
       v-reveal="{ delay: 140, variant: 'right' }"
+      @mouseenter="isPaused = true"
+      @mouseleave="isPaused = false"
+      @focusin="isPaused = true"
+      @focusout="isPaused = false"
       class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4"
     >
       <Transition name="page-fade" mode="out-in">
@@ -86,7 +117,7 @@ const activeShow = computed(() => spotlightShows.value[activeIdx.value] ?? spotl
           v-for="(show, idx) in spotlightShows"
           :key="show.id"
           type="button"
-          @click="activeIdx = idx"
+          @click="selectShow(idx)"
           class="spring-hover relative rounded-xl overflow-hidden border-2 transition-all text-left cursor-pointer"
           :class="
             activeIdx === idx
@@ -104,6 +135,12 @@ const activeShow = computed(() => spotlightShows.value[activeIdx.value] ?? spotl
               {{ show.title }}
             </p>
           </div>
+          <!-- Auto-advance progress bar on active thumbnail -->
+          <span
+            v-if="activeIdx === idx"
+            class="block h-0.5 bg-gradient-to-r from-rengoni-crimson via-[#8B2CF5] to-[#F5B82E]"
+            :class="isPaused ? 'w-full' : 'animate-spotlight-progress'"
+          />
         </button>
       </div>
     </div>
