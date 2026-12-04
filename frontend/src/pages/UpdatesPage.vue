@@ -2,17 +2,18 @@
 import { ref, computed } from 'vue'
 import { Megaphone, ArrowUpRight } from '@lucide/vue'
 import MainLayout from '@/layouts/MainLayout.vue'
-import { announcements } from '@/data/broadcasterData'
+import { useBroadcasterStore } from '@/stores/useBroadcasterStore'
 import { useLocale } from '@/composables/useLocale'
 
 const { isAssamese } = useLocale()
+const { announcements } = useBroadcasterStore()
 const selectedType = ref<string>('All')
 const types = ['All', 'Award', 'Programming', 'Corporate']
 
 const filteredAnnouncements = computed(() =>
   selectedType.value === 'All'
-    ? announcements
-    : announcements.filter((a) => a.category === selectedType.value),
+    ? announcements.value
+    : announcements.value.filter((a) => a.category === selectedType.value),
 )
 </script>
 

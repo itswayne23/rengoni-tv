@@ -3,17 +3,18 @@ import { computed } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import { ArrowLeft, Calendar, Globe, Clapperboard, Users, Video, ArrowUpRight } from '@lucide/vue'
 import MainLayout from '@/layouts/MainLayout.vue'
-import { programmes } from '@/data/broadcasterData'
+import { useBroadcasterStore } from '@/stores/useBroadcasterStore'
 
 const route = useRoute()
+const { programmes } = useBroadcasterStore()
 
 const programme = computed(() =>
-  programmes.find((p) => p.slug === route.params.slug),
+  programmes.value.find((p) => p.slug === route.params.slug),
 )
 
 const relatedProgrammes = computed(() => {
   if (!programme.value) return []
-  return programmes
+  return programmes.value
     .filter((p) => p.categoryId === programme.value?.categoryId && p.id !== programme.value?.id)
     .slice(0, 3)
 })

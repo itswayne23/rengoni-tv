@@ -18,17 +18,18 @@ import ProgrammeCard from '@/components/ProgrammeCard.vue'
 import AnimatedCounter from '@/components/AnimatedCounter.vue'
 import HeroBroadcastStage from '@/components/HeroBroadcastStage.vue'
 import { useLocale } from '@/composables/useLocale'
-import { announcements, categories, documents, programmes } from '@/data/broadcasterData'
+import { useBroadcasterStore } from '@/stores/useBroadcasterStore'
 
 const { isAssamese } = useLocale()
+const { announcements, categories, documents, programmes, settings } = useBroadcasterStore()
 const brandLogoSrc = `${import.meta.env.BASE_URL}images/rengoni-logo.png`
 
 const selectedCategory = ref<string>('all')
 const searchQuery = ref<string>('')
 
 const categoryCounts = computed(() => {
-  const counts: Record<string, number> = { all: programmes.length }
-  for (const p of programmes) {
+  const counts: Record<string, number> = { all: programmes.value.length }
+  for (const p of programmes.value) {
     counts[p.section] = (counts[p.section] ?? 0) + 1
   }
   return counts
@@ -36,7 +37,7 @@ const categoryCounts = computed(() => {
 
 const visibleProgrammes = computed(() => {
   const query = searchQuery.value.trim().toLowerCase()
-  return [...programmes]
+  return [...programmes.value]
     .sort((a, b) => a.displayOrder - b.displayOrder)
     .filter((p) => {
       const matchesCategory =
@@ -57,8 +58,8 @@ const realityShows = computed(() =>
   visibleProgrammes.value.filter((p) => p.section === 'reality-shows'),
 )
 
-const rmaDoc = documents[0]
-const latestAnnouncements = announcements.slice(0, 3)
+const rmaDoc = computed(() => documents.value[0])
+const latestAnnouncements = computed(() => announcements.value.slice(0, 3))
 
 const marqueeItems = [
   'A M Television Pvt. Ltd.',
@@ -217,7 +218,7 @@ function onGridMouseMove(e: MouseEvent) {
               {{
                 isAssamese
                   ? 'এ এম টেলিভিছন প্ৰাইভেট লিমিটেডৰ অধীনত ৰেঙণি টিভিয়ে প্ৰতিদিনে অসমৰ ঘৰে ঘৰে মৌলিক ধাৰাবাহিক, হাস্যৰস, ৰিয়েলিটি শ্ব’ আৰু সাংস্কৃতিক অনুষ্ঠান আগবঢ়াই আহিছে।'
-                  : 'Rengoni TV brings beloved family dramas, satirical comedy, statewide talent stages, and Bihu celebrations to households across Assam and Northeast India.'
+                  : settings.hero_subtitle
               }}
             </p>
 
@@ -564,7 +565,7 @@ function onGridMouseMove(e: MouseEvent) {
     </section>
 
     <!-- Official RMA 2025/26 Frosted Dark Glass Spotlight -->
-    <section class="relative overflow-hidden py-16 bg-gradient-to-br from-[#131024] via-[#1C1435] to-[#261230] text-white">
+    <section v-if="rmaDoc" class="relative overflow-hidden py-16 bg-gradient-to-br from-[#131024] via-[#1C1435] to-[#261230] text-white">
       <div
         class="pointer-events-none absolute -top-16 left-1/4 w-80 h-80 rounded-full bg-rengoni-crimson/25 blur-3xl animate-orb-drift"
       />

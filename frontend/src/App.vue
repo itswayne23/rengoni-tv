@@ -1,5 +1,13 @@
 <script setup lang="ts">
+import { onMounted } from 'vue'
 import { RouterView } from 'vue-router'
+import { useBroadcasterStore } from '@/stores/useBroadcasterStore'
+
+const { initStore } = useBroadcasterStore()
+
+onMounted(() => {
+  initStore()
+})
 </script>
 
 <template>

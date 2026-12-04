@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { FileDown, FileText, CheckCircle2 } from '@lucide/vue'
 import MainLayout from '@/layouts/MainLayout.vue'
-import { documents } from '@/data/broadcasterData'
+import { useBroadcasterStore } from '@/stores/useBroadcasterStore'
 import { useLocale } from '@/composables/useLocale'
 
 const { isAssamese } = useLocale()
+const { documents } = useBroadcasterStore()
 </script>
 
 <template>

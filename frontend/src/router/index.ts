@@ -7,7 +7,10 @@ import UpdatesPage from '@/pages/UpdatesPage.vue'
 import GalleryPage from '@/pages/GalleryPage.vue'
 import DocumentsPage from '@/pages/DocumentsPage.vue'
 import ContactPage from '@/pages/ContactPage.vue'
+import AdminLoginPage from '@/pages/admin/AdminLoginPage.vue'
+import AdminDashboardPage from '@/pages/admin/AdminDashboardPage.vue'
 import { programmes } from '@/data/broadcasterData'
+import { useBroadcasterStore } from '@/stores/useBroadcasterStore'
 
 const SITE_ORIGIN = 'https://itswayne23.github.io/rengoni-tv'
 const DEFAULT_TITLE = 'Rengoni TV — Official Assamese Entertainment Broadcaster'
@@ -95,10 +98,39 @@ const router = createRouter({
           'Connect with A M Television Pvt. Ltd. (Ulubari, Guwahati) for advertising, programme sponsorships, and corporate inquiries.',
       },
     },
+    {
+      path: '/admin/login',
+      name: 'admin-login',
+      component: AdminLoginPage,
+      meta: {
+        title: 'Admin Sign In | Rengoni TV CMS',
+        description: 'Sign in to the Rengoni TV Corporate Broadcaster CMS.',
+      },
+    },
+    {
+      path: '/admin',
+      name: 'admin-dashboard',
+      component: AdminDashboardPage,
+      meta: {
+        requiresAuth: true,
+        title: 'Admin Dashboard | Rengoni TV CMS',
+        description: 'Manage Rengoni TV programmes, announcements, gallery, documents, and corporate settings.',
+      },
+    },
   ],
   scrollBehavior() {
     return { top: 0 }
   },
+})
+
+router.beforeEach((to) => {
+  const { isAuthenticated } = useBroadcasterStore()
+  if (to.meta.requiresAuth && !isAuthenticated.value) {
+    return { name: 'admin-login' }
+  }
+  if (to.name === 'admin-login' && isAuthenticated.value) {
+    return { name: 'admin-dashboard' }
+  }
 })
 
 function setMetaTag(selector: string, content: string) {

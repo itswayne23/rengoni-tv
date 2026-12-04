@@ -3,16 +3,17 @@ import { computed, ref } from 'vue'
 import { Search, Tv, Sparkles } from '@lucide/vue'
 import MainLayout from '@/layouts/MainLayout.vue'
 import ProgrammeCard from '@/components/ProgrammeCard.vue'
-import { categories, programmes } from '@/data/broadcasterData'
+import { useBroadcasterStore } from '@/stores/useBroadcasterStore'
 import { useLocale } from '@/composables/useLocale'
 
 const { isAssamese } = useLocale()
+const { categories, programmes } = useBroadcasterStore()
 const selectedCategory = ref<string>('all')
 const searchQuery = ref<string>('')
 
 const categoryCounts = computed(() => {
-  const counts: Record<string, number> = { all: programmes.length }
-  for (const p of programmes) {
+  const counts: Record<string, number> = { all: programmes.value.length }
+  for (const p of programmes.value) {
     counts[p.section] = (counts[p.section] ?? 0) + 1
   }
   return counts
@@ -20,7 +21,7 @@ const categoryCounts = computed(() => {
 
 const filteredProgrammes = computed(() => {
   const query = searchQuery.value.trim().toLowerCase()
-  return [...programmes]
+  return [...programmes.value]
     .sort((a, b) => a.displayOrder - b.displayOrder)
     .filter((p) => {
       const matchesCategory =

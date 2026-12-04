@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import { Tv, Video, Mail, MapPin, ArrowUpRight } from '@lucide/vue'
+import { useBroadcasterStore } from '@/stores/useBroadcasterStore'
 import { useLocale } from '@/composables/useLocale'
 
 const { isAssamese } = useLocale()
+const { settings } = useBroadcasterStore()
 const year = new Date().getFullYear()
 const logoSrc = `${import.meta.env.BASE_URL}images/rengoni-logo.png`
 </script>
@@ -80,8 +82,13 @@ const logoSrc = `${import.meta.env.BASE_URL}images/rengoni-logo.png`
               </RouterLink>
             </li>
             <li>
+              <RouterLink to="/admin" class="hover:text-white transition-colors">
+                {{ isAssamese ? 'প্ৰশাসক পেনেল (CMS)' : 'Admin CMS' }}
+              </RouterLink>
+            </li>
+            <li>
               <a
-                href="https://www.youtube.com/@RengoniTV"
+                :href="settings.youtube_channel_url"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-1.5 hover:text-white transition-colors"
@@ -102,11 +109,11 @@ const logoSrc = `${import.meta.env.BASE_URL}images/rengoni-logo.png`
           <ul class="space-y-3 text-sm text-slate-400">
             <li class="flex items-start gap-2.5">
               <MapPin class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-              <span>1st Floor, Prag Tower, Ulubari, Guwahati, Assam - 781007</span>
+              <span>{{ settings.address }}</span>
             </li>
             <li class="flex items-start gap-2.5">
               <Mail class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-              <span>rengonitv@gmail.com • +91 98649 99544</span>
+              <span>{{ settings.email }} • {{ settings.phone }}</span>
             </li>
           </ul>
           <RouterLink

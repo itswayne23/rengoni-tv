@@ -2,18 +2,19 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { X, ChevronLeft, ChevronRight, Maximize2 } from '@lucide/vue'
 import MainLayout from '@/layouts/MainLayout.vue'
-import { galleryItems } from '@/data/broadcasterData'
+import { useBroadcasterStore } from '@/stores/useBroadcasterStore'
 import { useLocale } from '@/composables/useLocale'
 import type { GalleryItem } from '@/types/broadcaster'
 
 const { isAssamese } = useLocale()
+const { gallery: galleryItems } = useBroadcasterStore()
 const selectedCategory = ref<string>('All')
 const categories = ['All', 'Studio & Broadcast', 'Cultural Events', 'Awards', 'Behind the Scenes']
 
 const filteredItems = computed(() =>
   selectedCategory.value === 'All'
-    ? galleryItems
-    : galleryItems.filter((item) => item.category === selectedCategory.value),
+    ? galleryItems.value
+    : galleryItems.value.filter((item) => item.category === selectedCategory.value),
 )
 
 const activeIndex = ref<number | null>(null)

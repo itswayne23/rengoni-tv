@@ -2,9 +2,11 @@
 import { ref } from 'vue'
 import { Mail, MapPin, Phone, Tv, CheckCircle2 } from '@lucide/vue'
 import MainLayout from '@/layouts/MainLayout.vue'
+import { useBroadcasterStore } from '@/stores/useBroadcasterStore'
 import { useLocale } from '@/composables/useLocale'
 
 const { isAssamese } = useLocale()
+const { settings, submitInquiry } = useBroadcasterStore()
 
 const name = ref('')
 const organization = ref('')
@@ -12,10 +14,23 @@ const email = ref('')
 const inquiryType = ref('Advertising & Sponsorship')
 const message = ref('')
 const submitted = ref(false)
+const submitting = ref(false)
 
-function handleSubmit() {
+async function handleSubmit() {
   if (!name.value.trim() || !email.value.trim() || !message.value.trim()) return
-  submitted.value = true
+  submitting.value = true
+  try {
+    await submitInquiry({
+      name: name.value.trim(),
+      organization: organization.value.trim() || null,
+      email: email.value.trim(),
+      department: inquiryType.value,
+      message: message.value.trim(),
+    })
+    submitted.value = true
+  } finally {
+    submitting.value = false
+  }
 }
 </script>
 
@@ -47,7 +62,7 @@ function handleSubmit() {
                 <MapPin class="w-5 h-5 text-rengoni-crimson shrink-0 mt-0.5" />
                 <div>
                   <p class="font-semibold text-slate-900">Broadcast Centre</p>
-                  <p>1st Floor, Prag Tower, Ulubari, Guwahati, Assam - 781007</p>
+                  <p>{{ settings.address }}</p>
                 </div>
               </div>
 
@@ -55,7 +70,7 @@ function handleSubmit() {
                 <Phone class="w-5 h-5 text-rengoni-crimson shrink-0 mt-0.5" />
                 <div>
                   <p class="font-semibold text-slate-900">Phone</p>
-                  <p>+91 98649 99544</p>
+                  <p>{{ settings.phone }}</p>
                 </div>
               </div>
 
@@ -63,7 +78,7 @@ function handleSubmit() {
                 <Mail class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                 <div>
                   <p class="font-semibold text-slate-900">Corporate & Ad Sales Email</p>
-                  <p>rengonitv@gmail.com</p>
+                  <p>{{ settings.email }}</p>
                 </div>
               </div>
 
