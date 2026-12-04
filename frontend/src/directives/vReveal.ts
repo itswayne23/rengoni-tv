@@ -2,7 +2,7 @@ import type { Directive } from 'vue'
 
 interface RevealBindingValue {
   delay?: number
-  variant?: 'up' | 'down' | 'left' | 'right' | 'scale'
+  variant?: 'up' | 'down' | 'left' | 'right' | 'scale' | 'bounce'
 }
 
 export const vReveal: Directive<HTMLElement, RevealBindingValue | undefined> = {

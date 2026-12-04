@@ -20,6 +20,7 @@ import { useLocale } from '@/composables/useLocale'
 import { announcements, categories, documents, programmes } from '@/data/broadcasterData'
 
 const { isAssamese } = useLocale()
+const brandLogoSrc = `${import.meta.env.BASE_URL}images/rengoni-logo.png`
 
 const selectedCategory = ref<string>('all')
 const searchQuery = ref<string>('')
@@ -71,8 +72,8 @@ function onHeroMouseMove(e: MouseEvent) {
   const rect = el.getBoundingClientRect()
   const nx = (e.clientX - rect.left) / rect.width
   const ny = (e.clientY - rect.top) / rect.height
-  heroX.value = (nx - 0.5) * 18
-  heroY.value = (ny - 0.5) * 14
+  heroX.value = (nx - 0.5) * 22
+  heroY.value = (ny - 0.5) * 16
   spotlightX.value = Math.round(nx * 100)
   spotlightY.value = Math.round(ny * 100)
 }
@@ -85,45 +86,39 @@ function resetHeroParallax() {
 
 <template>
   <MainLayout>
-    <!-- Brand-Led Interactive Editorial Hero -->
+    <!-- Brand-Led Interactive Glass & Parallax Editorial Hero -->
     <section
       @mousemove="onHeroMouseMove"
       @mouseleave="resetHeroParallax"
       class="relative overflow-hidden border-b border-slate-200/80 bg-[#FAF9F6]"
     >
+      <!-- Drifting Ambient Gradient Orbs for Glass Refraction -->
+      <div
+        class="pointer-events-none absolute -top-24 -right-16 w-[28rem] h-[28rem] rounded-full bg-rengoni-crimson/12 blur-3xl animate-orb-drift"
+      />
+      <div
+        class="pointer-events-none absolute -bottom-28 -left-20 w-[26rem] h-[26rem] rounded-full bg-amber-400/16 blur-3xl animate-orb-drift"
+        style="animation-delay: -4s;"
+      />
+      <div
+        class="pointer-events-none absolute top-1/3 left-1/2 w-80 h-80 rounded-full bg-rengoni-purple/10 blur-3xl animate-orb-drift"
+        style="animation-delay: -8s;"
+      />
+
       <!-- Cursor-Reactive Ambient Spotlight -->
       <div
         class="pointer-events-none absolute inset-0 transition-opacity duration-500"
         :style="{
-          background: `radial-gradient(620px circle at ${spotlightX}% ${spotlightY}%, rgba(229, 9, 73, 0.07), rgba(245, 184, 46, 0.06) 40%, transparent 72%)`,
+          background: `radial-gradient(640px circle at ${spotlightX}% ${spotlightY}%, rgba(229, 9, 73, 0.08), rgba(245, 184, 46, 0.07) 40%, transparent 72%)`,
         }"
       />
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Editorial Column (Sliding Entrance) -->
           <div class="lg:col-span-6 space-y-6">
-            <!-- Live Broadcast Waveform Badge -->
-            <div
-              v-reveal="{ delay: 0, variant: 'down' }"
-              class="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold uppercase tracking-wider"
-            >
-              <span class="inline-flex items-end gap-0.5 h-3" aria-hidden="true">
-                <span class="w-0.5 h-3 bg-rengoni-crimson rounded-full wave-bar" />
-                <span class="w-0.5 h-3 bg-rengoni-crimson rounded-full wave-bar wave-bar-delay-1" />
-                <span class="w-0.5 h-3 bg-amber-600 rounded-full wave-bar wave-bar-delay-2" />
-                <span class="w-0.5 h-3 bg-rengoni-crimson rounded-full wave-bar wave-bar-delay-3" />
-              </span>
-              <span>
-                {{
-                  isAssamese
-                    ? 'অসমৰ অগ্ৰণী মনোৰঞ্জন টেলিভিছন নেটৱৰ্ক'
-                    : 'On Air Across Assam • Est. 3 June 2013'
-                }}
-              </span>
-            </div>
-
             <h1
-              v-reveal="{ delay: 80, variant: 'up' }"
+              v-reveal="{ delay: 40, variant: 'left' }"
               class="font-serif text-slate-950 tracking-tight"
               :class="
                 isAssamese
@@ -139,7 +134,7 @@ function resetHeroParallax() {
             </h1>
 
             <p
-              v-reveal="{ delay: 160, variant: 'up' }"
+              v-reveal="{ delay: 140, variant: 'left' }"
               class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl"
             >
               {{
@@ -149,10 +144,10 @@ function resetHeroParallax() {
               }}
             </p>
 
-            <div v-reveal="{ delay: 240, variant: 'up' }" class="flex flex-wrap items-center gap-3 pt-2">
+            <div v-reveal="{ delay: 220, variant: 'bounce' }" class="flex flex-wrap items-center gap-3.5 pt-2">
               <a
                 href="#all-programmes"
-                class="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-rengoni-crimson text-white text-sm font-semibold hover:bg-rengoni-crimson-dark hover:-translate-y-0.5 hover:shadow-lg transition-all shadow-sm"
+                class="spring-hover inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-rengoni-crimson text-white text-sm font-semibold hover:bg-rengoni-crimson-dark shadow-md hover:shadow-xl"
               >
                 <span>{{ isAssamese ? `সকলো অনুষ্ঠান (${programmes.length})` : `Explore All ${programmes.length} Programmes` }}</span>
                 <ArrowRight class="w-4 h-4" />
@@ -160,26 +155,51 @@ function resetHeroParallax() {
 
               <RouterLink
                 to="/about"
-                class="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-white border border-slate-300 text-slate-800 text-sm font-semibold hover:bg-slate-50 hover:-translate-y-0.5 transition-all"
+                class="spring-hover glass-panel inline-flex items-center gap-2 px-5 py-3 rounded-xl text-slate-800 text-sm font-semibold hover:border-slate-300"
               >
                 <span>{{ isAssamese ? 'নেটৱৰ্কৰ বিষয়ে' : 'About the Network' }}</span>
               </RouterLink>
             </div>
           </div>
 
-          <!-- Parallax Floating Editorial Broadcast Mosaic -->
+          <!-- Right Parallax Glass Mosaic with Animated Rengoni Brand Centerpiece & Highlighted Shows -->
           <div class="lg:col-span-6">
             <div class="grid grid-cols-2 gap-4">
               <div
                 class="space-y-4 transition-transform duration-300 ease-out"
                 :style="{ transform: `translate3d(${heroX * 0.45}px, ${heroY * 0.45}px, 0)` }"
               >
-                <div class="animate-float-slow">
+                <!-- Animated Rengoni Brand Glass Card -->
+                <div
+                  v-reveal="{ delay: 80, variant: 'bounce' }"
+                  class="animate-soft-bounce relative rounded-2xl p-[1.5px] bg-gradient-to-br from-rengoni-crimson via-rengoni-purple to-rengoni-amber animate-gradient-shimmer shadow-lg"
+                >
+                  <div class="relative overflow-hidden rounded-[14px] glass-panel p-5 text-center">
+                    <!-- Periodic Light Sweep Sheen -->
+                    <div
+                      class="pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/70 to-transparent animate-light-sweep"
+                    />
+                    <img
+                      :src="brandLogoSrc"
+                      alt="Rengoni TV Brand Emblem"
+                      class="h-14 mx-auto object-contain drop-shadow-sm relative z-10"
+                    />
+                    <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.2em] text-rengoni-crimson relative z-10">
+                      {{ isAssamese ? 'ৰেঙণি টিভি • অসম' : 'Rengoni TV • Assam' }}
+                    </p>
+                    <p class="text-xs text-slate-600 mt-1 relative z-10">
+                      {{ isAssamese ? '৩ জুন ২০১৩ ৰ পৰা সম্প্ৰচাৰ' : 'Broadcasting Since 3 June 2013' }}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Highlighted Show 1: Beharbari Outpost -->
+                <div v-reveal="{ delay: 180, variant: 'right' }" class="animate-float-slow">
                   <RouterLink
                     to="/programmes/beharbari-outpost"
-                    class="group block rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-xl transition-all"
+                    class="spring-hover group block rounded-2xl overflow-hidden glass-panel"
                   >
-                    <div class="overflow-hidden">
+                    <div class="overflow-hidden relative">
                       <img
                         src="https://rengonitv.com/wp-content/uploads/2024/08/BOP-Website-thumbnail.jpg"
                         alt="Beharbari Outpost on Rengoni TV"
@@ -196,22 +216,6 @@ function resetHeroParallax() {
                     </div>
                   </RouterLink>
                 </div>
-
-                <div class="rounded-xl p-5 bg-slate-900 text-white shadow-sm">
-                  <p class="text-xs uppercase tracking-wider text-amber-400 font-semibold">
-                    {{ isAssamese ? 'মৌলিক অনুষ্ঠান' : 'Original Productions' }}
-                  </p>
-                  <p class="font-serif text-3xl mt-1">
-                    <AnimatedCounter :target="programmes.length" suffix="+" />
-                  </p>
-                  <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                    {{
-                      isAssamese
-                        ? 'ধাৰাবাহিক, ৰিয়েলিটি শ্ব’, সংগীত আৰু ভক্তিমূলক অনুষ্ঠান।'
-                        : 'Serials, reality competitions, music specials, and devotional broadcasts.'
-                    }}
-                  </p>
-                </div>
               </div>
 
               <div
@@ -219,42 +223,56 @@ function resetHeroParallax() {
                 :style="{ transform: `translate3d(${-heroX * 0.45}px, ${-heroY * 0.45}px, 0)` }"
               >
                 <div class="animate-float-reverse space-y-4">
-                  <div class="rounded-xl p-5 bg-[#F1EFEA] border border-slate-200 shadow-xs">
-                    <p class="text-xs uppercase tracking-wider text-rengoni-crimson font-semibold">
-                      RMA 2025/26
-                    </p>
-                    <p class="font-serif text-xl text-slate-900 mt-1">
-                      {{ isAssamese ? 'ৰেঙণি সংগীত বঁটা' : 'Rengoni Music Awards' }}
-                    </p>
+                  <!-- Highlighted Show 2: Henguliya -->
+                  <div v-reveal="{ delay: 140, variant: 'right' }">
                     <RouterLink
-                      to="/documents"
-                      class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-slate-900 hover:text-rengoni-crimson"
+                      to="/programmes/henguliya"
+                      class="spring-hover group block rounded-2xl overflow-hidden glass-panel"
                     >
-                      <span>{{ isAssamese ? 'পঞ্জীয়ন মুকলি' : 'Registration Open' }}</span>
-                      <ArrowRight class="w-3.5 h-3.5" />
+                      <div class="overflow-hidden relative">
+                        <img
+                          src="https://rengonitv.com/wp-content/uploads/2024/10/henguliya-website-1.jpg"
+                          alt="Henguliya on Rengoni TV"
+                          class="w-full aspect-video object-cover ken-burns-hover"
+                        />
+                      </div>
+                      <div class="p-3.5">
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">
+                          {{ isAssamese ? 'প্ৰাইমটাইম ধাৰাবাহিক' : 'Primetime Drama' }}
+                        </p>
+                        <p class="font-serif text-lg text-slate-900 mt-0.5 group-hover:text-rengoni-crimson transition-colors">
+                          Henguliya
+                        </p>
+                      </div>
                     </RouterLink>
                   </div>
 
-                  <RouterLink
-                    to="/programmes/henguliya"
-                    class="group block rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-xl transition-all"
+                  <!-- Frosted Dark Glass Stats + RMA Card -->
+                  <div
+                    v-reveal="{ delay: 240, variant: 'bounce' }"
+                    class="spring-hover rounded-2xl p-5 glass-panel-dark text-white"
                   >
-                    <div class="overflow-hidden">
-                      <img
-                        src="https://rengonitv.com/wp-content/uploads/2024/10/henguliya-website-1.jpg"
-                        alt="Henguliya on Rengoni TV"
-                        class="w-full aspect-video object-cover ken-burns-hover"
-                      />
-                    </div>
-                    <div class="p-3.5">
-                      <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">
-                        {{ isAssamese ? 'প্ৰাইমটাইম ধাৰাবাহিক' : 'Primetime Drama' }}
-                      </p>
-                      <p class="font-serif text-lg text-slate-900 mt-0.5 group-hover:text-rengoni-crimson transition-colors">
-                        Henguliya
-                      </p>
-                    </div>
-                  </RouterLink>
+                    <p class="text-xs uppercase tracking-wider text-amber-400 font-semibold">
+                      {{ isAssamese ? 'মৌলিক অনুষ্ঠান & RMA' : 'Productions & RMA 2025/26' }}
+                    </p>
+                    <p class="font-serif text-3xl mt-1">
+                      <AnimatedCounter :target="programmes.length" suffix="+" />
+                    </p>
+                    <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                      {{
+                        isAssamese
+                          ? 'ধাৰাবাহিক, ৰিয়েলিটি শ্ব’ আৰু ৰেঙণি সংগীত বঁটা।'
+                          : 'Original shows & Rengoni Music Awards.'
+                      }}
+                    </p>
+                    <RouterLink
+                      to="/documents"
+                      class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-amber-300 hover:text-amber-200"
+                    >
+                      <span>{{ isAssamese ? 'পঞ্জীয়ন মুকলি' : 'RMA Registration Open' }}</span>
+                      <ArrowRight class="w-3.5 h-3.5" />
+                    </RouterLink>
+                  </div>
                 </div>
               </div>
             </div>
@@ -264,7 +282,7 @@ function resetHeroParallax() {
     </section>
 
     <!-- Kinetic Broadcast Cultural Marquee -->
-    <div class="bg-slate-900 text-slate-200 py-3 overflow-hidden border-b border-slate-800">
+    <div class="bg-slate-900 text-slate-200 py-3.5 overflow-hidden border-b border-slate-800">
       <div class="animate-marquee flex items-center gap-8 text-xs font-semibold uppercase tracking-[0.2em]">
         <template v-for="loop in 2" :key="loop">
           <span
@@ -279,15 +297,15 @@ function resetHeroParallax() {
       </div>
     </div>
 
-    <!-- Animated Broadcast Milestones & Pillars -->
-    <section class="bg-white border-b border-slate-200/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <!-- Milestone Counters -->
+    <!-- Animated Broadcast Milestones & Glass Pillars -->
+    <section class="relative overflow-hidden bg-white/80 border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Glassmorphic Milestone Counters -->
         <div
-          v-reveal="{ variant: 'up' }"
-          class="grid grid-cols-2 lg:grid-cols-4 gap-6 pb-10 mb-10 border-b border-slate-200/70"
+          v-reveal="{ variant: 'bounce' }"
+          class="glass-panel rounded-2xl p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 mb-10"
         >
-          <div>
+          <div class="spring-hover p-2 rounded-xl">
             <p class="font-serif text-3xl sm:text-4xl text-slate-950">
               <AnimatedCounter :target="2013" />
             </p>
@@ -295,7 +313,7 @@ function resetHeroParallax() {
               {{ isAssamese ? '৩ জুনত সম্প্ৰচাৰ আৰম্ভ' : 'Launched 3 June' }}
             </p>
           </div>
-          <div>
+          <div class="spring-hover p-2 rounded-xl">
             <p class="font-serif text-3xl sm:text-4xl text-rengoni-crimson">
               <AnimatedCounter :target="programmes.length" suffix="+" />
             </p>
@@ -303,7 +321,7 @@ function resetHeroParallax() {
               {{ isAssamese ? 'মৌলিক অনুষ্ঠান' : 'Original Programmes' }}
             </p>
           </div>
-          <div>
+          <div class="spring-hover p-2 rounded-xl">
             <p class="font-serif text-3xl sm:text-4xl text-slate-950">
               <AnimatedCounter :target="categories.length" />
             </p>
@@ -311,7 +329,7 @@ function resetHeroParallax() {
               {{ isAssamese ? 'মনোৰঞ্জন শিতান' : 'Programming Genres' }}
             </p>
           </div>
-          <div>
+          <div class="spring-hover p-2 rounded-xl">
             <p class="font-serif text-3xl sm:text-4xl text-amber-600">
               24/7
             </p>
@@ -321,10 +339,13 @@ function resetHeroParallax() {
           </div>
         </div>
 
-        <!-- 4 Broadcaster Pillars -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div v-reveal="{ delay: 0, variant: 'up' }" class="flex items-start gap-3.5">
-            <div class="p-2.5 rounded-lg bg-rose-50 text-rengoni-crimson shrink-0">
+        <!-- 4 Sliding Glass Broadcaster Pillars -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div
+            v-reveal="{ delay: 0, variant: 'left' }"
+            class="spring-hover glass-panel rounded-2xl p-5 flex items-start gap-3.5"
+          >
+            <div class="p-2.5 rounded-xl bg-rose-50 text-rengoni-crimson shrink-0">
               <Tv class="w-5 h-5" />
             </div>
             <div>
@@ -341,8 +362,11 @@ function resetHeroParallax() {
             </div>
           </div>
 
-          <div v-reveal="{ delay: 80, variant: 'up' }" class="flex items-start gap-3.5">
-            <div class="p-2.5 rounded-lg bg-amber-50 text-amber-700 shrink-0">
+          <div
+            v-reveal="{ delay: 80, variant: 'up' }"
+            class="spring-hover glass-panel rounded-2xl p-5 flex items-start gap-3.5"
+          >
+            <div class="p-2.5 rounded-xl bg-amber-50 text-amber-700 shrink-0">
               <Sparkles class="w-5 h-5" />
             </div>
             <div>
@@ -359,8 +383,11 @@ function resetHeroParallax() {
             </div>
           </div>
 
-          <div v-reveal="{ delay: 160, variant: 'up' }" class="flex items-start gap-3.5">
-            <div class="p-2.5 rounded-lg bg-slate-100 text-slate-800 shrink-0">
+          <div
+            v-reveal="{ delay: 160, variant: 'up' }"
+            class="spring-hover glass-panel rounded-2xl p-5 flex items-start gap-3.5"
+          >
+            <div class="p-2.5 rounded-xl bg-slate-100 text-slate-800 shrink-0">
               <Video class="w-5 h-5" />
             </div>
             <div>
@@ -377,8 +404,11 @@ function resetHeroParallax() {
             </div>
           </div>
 
-          <div v-reveal="{ delay: 240, variant: 'up' }" class="flex items-start gap-3.5">
-            <div class="p-2.5 rounded-lg bg-emerald-50 text-emerald-700 shrink-0">
+          <div
+            v-reveal="{ delay: 240, variant: 'right' }"
+            class="spring-hover glass-panel rounded-2xl p-5 flex items-start gap-3.5"
+          >
+            <div class="p-2.5 rounded-xl bg-emerald-50 text-emerald-700 shrink-0">
               <Users class="w-5 h-5" />
             </div>
             <div>
@@ -399,10 +429,13 @@ function resetHeroParallax() {
     </section>
 
     <!-- Complete Interactive Programme Showcase (All Programmes on Homepage) -->
-    <section id="all-programmes" class="py-16 bg-[#FAF9F6] scroll-mt-24">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="all-programmes" class="relative overflow-hidden py-16 bg-[#FAF9F6] scroll-mt-24">
+      <div
+        class="pointer-events-none absolute top-24 right-0 w-96 h-96 rounded-full bg-rengoni-crimson/6 blur-3xl animate-orb-drift"
+      />
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
-          v-reveal="{ variant: 'up' }"
+          v-reveal="{ variant: 'left' }"
           class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8"
         >
           <div>
@@ -420,27 +453,27 @@ function resetHeroParallax() {
 
           <RouterLink
             to="/programmes"
-            class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:text-rengoni-crimson"
+            class="spring-hover inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:text-rengoni-crimson"
           >
             <span>{{ isAssamese ? 'সুকীয়া অনুষ্ঠান পৃষ্ঠা চাওক' : 'Open Dedicated Programmes Page' }}</span>
             <ArrowRight class="w-4 h-4" />
           </RouterLink>
         </div>
 
-        <!-- Animated Category Tabs & Search -->
+        <!-- Frosted Glass Category Tabs & Search -->
         <div
-          v-reveal="{ delay: 80, variant: 'up' }"
-          class="mb-8 p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+          v-reveal="{ delay: 80, variant: 'bounce' }"
+          class="mb-8 p-4 rounded-2xl glass-panel flex flex-col lg:flex-row lg:items-center justify-between gap-4"
         >
           <div class="flex flex-wrap gap-2">
             <button
               type="button"
               @click="selectedCategory = 'all'"
-              class="px-3.5 py-2 rounded-md text-xs font-semibold transition-all duration-200 cursor-pointer"
+              class="spring-hover px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer"
               :class="
                 selectedCategory === 'all'
-                  ? 'bg-slate-900 text-white shadow-xs scale-[1.03]'
-                  : 'bg-[#F1EFEA] text-slate-700 hover:bg-slate-200'
+                  ? 'bg-slate-900 text-white shadow-md scale-[1.03]'
+                  : 'bg-white/75 text-slate-700 hover:bg-white'
               "
             >
               {{ isAssamese ? 'সকলো' : 'All' }} ({{ categoryCounts.all }})
@@ -451,11 +484,11 @@ function resetHeroParallax() {
               :key="cat.id"
               type="button"
               @click="selectedCategory = cat.slug"
-              class="px-3.5 py-2 rounded-md text-xs font-semibold transition-all duration-200 cursor-pointer"
+              class="spring-hover px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer"
               :class="
                 selectedCategory === cat.slug
-                  ? 'bg-rengoni-crimson text-white shadow-xs scale-[1.03]'
-                  : 'bg-[#F1EFEA] text-slate-700 hover:bg-slate-200'
+                  ? 'bg-rengoni-crimson text-white shadow-md scale-[1.03]'
+                  : 'bg-white/75 text-slate-700 hover:bg-white'
               "
             >
               {{ isAssamese ? cat.nameAs : cat.name }} ({{ categoryCounts[cat.slug] ?? 0 }})
@@ -468,7 +501,7 @@ function resetHeroParallax() {
               v-model="searchQuery"
               type="search"
               :placeholder="isAssamese ? 'অনুষ্ঠান বিচাৰক...' : 'Filter programmes by title...'"
-              class="w-full pl-9 pr-4 py-2 rounded-md border border-slate-300 bg-[#FAF9F6] text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-rengoni-crimson/30 focus:border-rengoni-crimson"
+              class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-300/80 bg-white/85 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-rengoni-crimson/30 focus:border-rengoni-crimson transition-all"
             />
           </div>
         </div>
@@ -489,13 +522,13 @@ function resetHeroParallax() {
 
         <div
           v-else
-          class="text-center py-14 bg-white rounded-xl border border-slate-200"
+          class="text-center py-14 glass-panel rounded-2xl"
         >
           <p class="font-serif text-2xl text-slate-900">No programmes matched your filter.</p>
           <button
             type="button"
             @click="selectedCategory = 'all'; searchQuery = ''"
-            class="mt-4 px-4 py-2 rounded-md bg-slate-900 text-white text-sm font-medium cursor-pointer"
+            class="spring-hover mt-4 px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-medium cursor-pointer"
           >
             Show All {{ programmes.length }} Programmes
           </button>
@@ -503,13 +536,20 @@ function resetHeroParallax() {
       </div>
     </section>
 
-    <!-- Official RMA 2025/26 Spotlight -->
-    <section class="relative overflow-hidden py-14 bg-slate-900 text-white">
+    <!-- Official RMA 2025/26 Frosted Dark Glass Spotlight -->
+    <section class="relative overflow-hidden py-16 bg-slate-950 text-white">
+      <div
+        class="pointer-events-none absolute -top-16 left-1/4 w-80 h-80 rounded-full bg-rengoni-crimson/25 blur-3xl animate-orb-drift"
+      />
+      <div
+        class="pointer-events-none absolute -bottom-16 right-1/4 w-80 h-80 rounded-full bg-amber-500/20 blur-3xl animate-orb-drift"
+        style="animation-delay: -5s;"
+      />
       <div
         class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-rengoni-crimson via-rengoni-purple to-rengoni-amber animate-gradient-shimmer"
       />
-      <div v-reveal="{ variant: 'up' }" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div v-reveal="{ variant: 'bounce' }" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-panel-dark rounded-3xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-8 space-y-3">
             <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-400">
               <Award class="w-4 h-4" />
@@ -528,14 +568,14 @@ function resetHeroParallax() {
               :href="rmaDoc.fileUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-rengoni-crimson text-white text-sm font-semibold hover:bg-rengoni-crimson-dark hover:-translate-y-0.5 transition-all"
+              class="spring-hover inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-rengoni-crimson text-white text-sm font-semibold hover:bg-rengoni-crimson-dark shadow-lg"
             >
               <FileDown class="w-4 h-4" />
               <span>Download PDF Form</span>
             </a>
             <RouterLink
               to="/documents"
-              class="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-slate-700 text-slate-200 text-sm font-semibold hover:bg-slate-800 transition-colors"
+              class="spring-hover inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-white/20 bg-white/10 text-slate-100 text-sm font-semibold hover:bg-white/20"
             >
               <span>All Documents</span>
             </RouterLink>
@@ -548,7 +588,7 @@ function resetHeroParallax() {
     <section class="py-16 bg-white border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
-          v-reveal="{ variant: 'up' }"
+          v-reveal="{ variant: 'left' }"
           class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10"
         >
           <div>
@@ -562,7 +602,7 @@ function resetHeroParallax() {
 
           <RouterLink
             to="/updates"
-            class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:text-rengoni-crimson"
+            class="spring-hover inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:text-rengoni-crimson"
           >
             <span>{{ isAssamese ? 'সকলো ঘোষণা' : 'All Announcements' }}</span>
             <ArrowRight class="w-4 h-4" />
@@ -573,8 +613,8 @@ function resetHeroParallax() {
           <article
             v-for="(item, idx) in latestAnnouncements"
             :key="item.id"
-            v-reveal="{ delay: idx * 90, variant: 'up' }"
-            class="p-6 rounded-xl bg-[#FAF9F6] border border-slate-200 hover:border-slate-300 hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+            v-reveal="{ delay: idx * 100, variant: 'bounce' }"
+            class="spring-hover glass-panel p-6 rounded-2xl flex flex-col justify-between"
           >
             <div>
               <div class="flex items-center justify-between gap-2 text-xs mb-3">
@@ -617,26 +657,31 @@ function resetHeroParallax() {
       </div>
     </section>
 
-    <!-- Corporate & Advertiser Inquiry Callout -->
-    <section class="py-14 bg-[#F1EFEA]">
-      <div v-reveal="{ variant: 'scale' }" class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-4">
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-rengoni-crimson">
-          Advertising, Production & Corporate Inquiries
-        </p>
-        <h2 class="font-serif text-3xl sm:text-4xl text-slate-950">
-          Connect With Rengoni TV
-        </h2>
-        <p class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-          Reach out to A M Television Pvt. Ltd. in Ulubari, Guwahati for sponsorships, commercial airtime, or partnership proposals.
-        </p>
-        <div class="pt-2">
-          <RouterLink
-            to="/contact"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-slate-900 text-white text-sm font-semibold hover:bg-rengoni-crimson hover:-translate-y-0.5 transition-all"
-          >
-            <span>Contact Corporate Desk</span>
-            <ArrowRight class="w-4 h-4" />
-          </RouterLink>
+    <!-- Corporate & Advertiser Inquiry Glass Callout -->
+    <section class="relative overflow-hidden py-16 bg-[#F1EFEA]">
+      <div
+        class="pointer-events-none absolute -bottom-16 left-1/3 w-72 h-72 rounded-full bg-amber-400/20 blur-3xl animate-orb-drift"
+      />
+      <div v-reveal="{ variant: 'bounce' }" class="relative max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="glass-panel rounded-3xl p-8 sm:p-12 text-center space-y-4">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-rengoni-crimson">
+            Advertising, Production & Corporate Inquiries
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-slate-950">
+            Connect With Rengoni TV
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+            Reach out to A M Television Pvt. Ltd. in Ulubari, Guwahati for sponsorships, commercial airtime, or partnership proposals.
+          </p>
+          <div class="pt-2">
+            <RouterLink
+              to="/contact"
+              class="spring-hover inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-rengoni-crimson shadow-md"
+            >
+              <span>Contact Corporate Desk</span>
+              <ArrowRight class="w-4 h-4" />
+            </RouterLink>
+          </div>
         </div>
       </div>
     </section>

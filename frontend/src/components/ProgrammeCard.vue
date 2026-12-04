@@ -18,15 +18,15 @@ function onMouseMove(e: MouseEvent) {
   const rect = card.getBoundingClientRect()
   const px = (e.clientX - rect.left) / rect.width
   const py = (e.clientY - rect.top) / rect.height
-  const rotateY = ((px - 0.5) * 7).toFixed(2)
-  const rotateX = (-(py - 0.5) * 7).toFixed(2)
+  const rotateY = ((px - 0.5) * 8).toFixed(2)
+  const rotateX = (-(py - 0.5) * 8).toFixed(2)
 
-  tiltStyle.value = `transform: perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px);`
-  glareStyle.value = `opacity: 1; background: radial-gradient(circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 62%);`
+  tiltStyle.value = `transform: perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px) scale(1.01);`
+  glareStyle.value = `opacity: 1; background: radial-gradient(circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0) 62%);`
 }
 
 function onMouseLeave() {
-  tiltStyle.value = 'transform: perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px);'
+  tiltStyle.value = 'transform: perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1);'
   glareStyle.value = 'opacity: 0;'
 }
 </script>
@@ -36,7 +36,7 @@ function onMouseLeave() {
     @mousemove="onMouseMove"
     @mouseleave="onMouseLeave"
     :style="tiltStyle"
-    class="group relative bg-white rounded-xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-2xl hover:border-rengoni-crimson/40 transition-all duration-300 ease-out flex flex-col will-change-transform"
+    class="group relative glass-panel rounded-2xl overflow-hidden hover:shadow-2xl hover:border-rengoni-crimson/40 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] flex flex-col will-change-transform"
   >
     <!-- Animated Top Broadcast Spectrum Bar -->
     <div
@@ -62,10 +62,10 @@ function onMouseLeave() {
         loading="lazy"
       />
       <div
-        class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        class="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
       />
       <span
-        class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-slate-950/80 text-white text-[10px] font-semibold tracking-wider uppercase opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 backdrop-blur-xs"
+        class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-slate-950/75 text-white text-[10px] font-semibold tracking-wider uppercase opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] backdrop-blur-md border border-white/20"
       >
         Explore Programme
       </span>
@@ -76,7 +76,9 @@ function onMouseLeave() {
         <span class="font-semibold uppercase tracking-wider text-rengoni-crimson">
           {{ programme.categoryName }}
         </span>
-        <span class="text-slate-500 font-medium">{{ programme.language }}</span>
+        <span class="px-2 py-0.5 rounded-full bg-white/80 border border-slate-200/80 text-slate-600 font-medium text-[11px]">
+          {{ programme.language }}
+        </span>
       </div>
 
       <RouterLink :to="`/programmes/${programme.slug}`">
@@ -89,7 +91,7 @@ function onMouseLeave() {
         {{ programme.synopsis }}
       </p>
 
-      <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3 text-xs">
+      <div class="mt-4 pt-3.5 border-t border-slate-200/70 flex items-center justify-between gap-3 text-xs">
         <span class="inline-flex items-center gap-1.5 text-slate-500">
           <Calendar class="w-3.5 h-3.5 text-amber-600" />
           {{ programme.airSchedule }}
@@ -111,7 +113,7 @@ function onMouseLeave() {
             class="inline-flex items-center gap-1 font-semibold text-slate-900 group-hover:text-rengoni-crimson transition-colors"
           >
             <span>Details</span>
-            <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
+            <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]" />
           </RouterLink>
         </div>
       </div>
