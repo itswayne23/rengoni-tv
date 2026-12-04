@@ -54,7 +54,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
 <template>
   <MainLayout>
-    <section class="bg-white border-b border-slate-200/80 py-12">
+    <section class="bg-white border-b border-[#E7DFD3] py-12">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-rengoni-crimson">
           Media & Productions
@@ -75,8 +75,8 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
             class="px-3.5 py-2 rounded-md text-xs font-semibold cursor-pointer transition-all duration-200"
             :class="
               selectedCategory === cat
-                ? 'bg-slate-900 text-white shadow-xs scale-[1.03]'
-                : 'bg-[#F1EFEA] text-slate-700 hover:bg-slate-200'
+                ? 'bg-[#181326] text-white shadow-xs scale-[1.03]'
+                : 'bg-[#F3ECE1] text-slate-700 hover:bg-slate-200'
             "
           >
             {{ cat }}
@@ -85,7 +85,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
       </div>
     </section>
 
-    <section class="py-12 bg-[#FAF9F6]">
+    <section class="py-12 bg-[#FBF7F0]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <TransitionGroup
           name="programme-grid"

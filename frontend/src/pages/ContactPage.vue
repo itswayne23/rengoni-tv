@@ -21,7 +21,7 @@ function handleSubmit() {
 
 <template>
   <MainLayout>
-    <section class="bg-white border-b border-slate-200/80 py-12">
+    <section class="bg-white border-b border-[#E7DFD3] py-12">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-rengoni-crimson">
           Corporate & Commercial Desk
@@ -35,7 +35,7 @@ function handleSubmit() {
       </div>
     </section>
 
-    <section class="py-12 bg-[#FAF9F6]">
+    <section class="py-12 bg-[#FBF7F0]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <!-- Contact Information -->
@@ -89,7 +89,7 @@ function handleSubmit() {
                 <button
                   type="button"
                   @click="submitted = false; message = ''"
-                  class="mt-3 px-4 py-2 rounded-md bg-slate-900 text-white text-xs font-semibold cursor-pointer"
+                  class="mt-3 px-4 py-2 rounded-md bg-[#181326] text-white text-xs font-semibold cursor-pointer"
                 >
                   Send Another Inquiry
                 </button>
@@ -107,7 +107,7 @@ function handleSubmit() {
                       v-model="name"
                       type="text"
                       required
-                      class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 bg-[#FAF9F6] text-sm focus:outline-none focus:ring-2 focus:ring-rengoni-crimson/30 focus:border-rengoni-crimson"
+                      class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 bg-[#FBF7F0] text-sm focus:outline-none focus:ring-2 focus:ring-rengoni-crimson/30 focus:border-rengoni-crimson"
                     />
                   </div>
                   <div>
@@ -117,7 +117,7 @@ function handleSubmit() {
                     <input
                       v-model="organization"
                       type="text"
-                      class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 bg-[#FAF9F6] text-sm focus:outline-none focus:ring-2 focus:ring-rengoni-crimson/30 focus:border-rengoni-crimson"
+                      class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 bg-[#FBF7F0] text-sm focus:outline-none focus:ring-2 focus:ring-rengoni-crimson/30 focus:border-rengoni-crimson"
                     />
                   </div>
                 </div>
@@ -131,7 +131,7 @@ function handleSubmit() {
                       v-model="email"
                       type="email"
                       required
-                      class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 bg-[#FAF9F6] text-sm focus:outline-none focus:ring-2 focus:ring-rengoni-crimson/30 focus:border-rengoni-crimson"
+                      class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 bg-[#FBF7F0] text-sm focus:outline-none focus:ring-2 focus:ring-rengoni-crimson/30 focus:border-rengoni-crimson"
                     />
                   </div>
                   <div>
@@ -140,7 +140,7 @@ function handleSubmit() {
                     </label>
                     <select
                       v-model="inquiryType"
-                      class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 bg-[#FAF9F6] text-sm focus:outline-none focus:ring-2 focus:ring-rengoni-crimson/30 focus:border-rengoni-crimson"
+                      class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 bg-[#FBF7F0] text-sm focus:outline-none focus:ring-2 focus:ring-rengoni-crimson/30 focus:border-rengoni-crimson"
                     >
                       <option>Advertising & Sponsorship</option>
                       <option>Programme Commissioning</option>
@@ -158,7 +158,7 @@ function handleSubmit() {
                     v-model="message"
                     rows="4"
                     required
-                    class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 bg-[#FAF9F6] text-sm focus:outline-none focus:ring-2 focus:ring-rengoni-crimson/30 focus:border-rengoni-crimson"
+                    class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 bg-[#FBF7F0] text-sm focus:outline-none focus:ring-2 focus:ring-rengoni-crimson/30 focus:border-rengoni-crimson"
                   />
                 </div>
 

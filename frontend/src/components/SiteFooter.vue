@@ -9,7 +9,7 @@ const logoSrc = `${import.meta.env.BASE_URL}images/rengoni-logo.png`
 </script>
 
 <template>
-  <footer class="bg-slate-950 text-slate-300 border-t border-slate-800">
+  <footer class="bg-[#110E1F] text-[#D8D2E5] border-t border-[#282142]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <!-- Brand Column -->
@@ -120,7 +120,7 @@ const logoSrc = `${import.meta.env.BASE_URL}images/rengoni-logo.png`
       </div>
 
       <div
-        class="mt-12 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500"
+        class="mt-12 pt-6 border-t border-[#282142] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9C93B0] sm:pr-14"
       >
         <p>© {{ year }} Rengoni TV (A M Television Pvt. Ltd.). All rights reserved.</p>
         <p>Assamese General Entertainment Broadcaster</p>

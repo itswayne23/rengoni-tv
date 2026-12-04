@@ -9,7 +9,7 @@ const { isAssamese } = useLocale()
 
 <template>
   <MainLayout>
-    <section class="bg-white border-b border-slate-200/80 py-14">
+    <section class="bg-white border-b border-[#E7DFD3] py-14">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-rengoni-crimson">
           {{ isAssamese ? 'আমাৰ বিষয়ে' : 'About the Broadcaster' }}
@@ -27,7 +27,7 @@ const { isAssamese } = useLocale()
       </div>
     </section>
 
-    <section class="py-14 bg-[#FAF9F6]">
+    <section class="py-14 bg-[#FBF7F0]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div v-reveal="{ delay: 0, variant: 'up' }" class="p-8 rounded-xl bg-white border border-slate-200 space-y-3 hover:shadow-md transition-shadow">
@@ -63,7 +63,7 @@ const { isAssamese } = useLocale()
           </div>
         </div>
 
-        <div class="mt-12 p-8 rounded-xl bg-slate-900 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div class="mt-12 p-8 rounded-xl bg-[#181326] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
             <h3 class="font-serif text-2xl">Explore Rengoni TV’s Current Lineup</h3>
             <p class="text-sm text-slate-300 mt-1">

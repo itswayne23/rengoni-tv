@@ -26,9 +26,9 @@ function isActive(path: string) {
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-slate-200/80">
+  <header class="sticky top-0 z-40 bg-[#FBF7F0]/90 backdrop-blur-lg border-b border-[#E7DFD3]">
     <!-- Top Corporate Utility Bar -->
-    <div class="bg-slate-900 text-slate-100 text-xs">
+    <div class="bg-[#131024] text-slate-100 text-xs">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
         <div class="flex items-center gap-2.5 truncate">
           <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-rengoni-crimson text-white">
@@ -100,7 +100,7 @@ function isActive(path: string) {
         <div class="flex items-center gap-3 shrink-0">
           <RouterLink
             to="/contact"
-            class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-slate-900 text-white text-sm font-semibold whitespace-nowrap hover:bg-rengoni-crimson transition-colors"
+            class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#181326] text-white text-sm font-semibold whitespace-nowrap hover:bg-rengoni-crimson transition-colors shadow-xs"
           >
             {{ isAssamese ? 'বিজ্ঞাপন আৰু সহযোগিতা' : 'Partner With Us' }}
           </RouterLink>

@@ -18,7 +18,7 @@ const filteredAnnouncements = computed(() =>
 
 <template>
   <MainLayout>
-    <section class="bg-white border-b border-slate-200/80 py-12">
+    <section class="bg-white border-b border-[#E7DFD3] py-12">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-rengoni-crimson">
           Newsroom & Official Notices
@@ -39,8 +39,8 @@ const filteredAnnouncements = computed(() =>
             class="px-3.5 py-2 rounded-md text-xs font-semibold cursor-pointer transition-colors"
             :class="
               selectedType === t
-                ? 'bg-slate-900 text-white'
-                : 'bg-[#F1EFEA] text-slate-700 hover:bg-slate-200'
+                ? 'bg-[#181326] text-white'
+                : 'bg-[#F3ECE1] text-slate-700 hover:bg-slate-200'
             "
           >
             {{ t }}
@@ -49,7 +49,7 @@ const filteredAnnouncements = computed(() =>
       </div>
     </section>
 
-    <section class="py-12 bg-[#FAF9F6]">
+    <section class="py-12 bg-[#FBF7F0]">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         <article
           v-for="item in filteredAnnouncements"

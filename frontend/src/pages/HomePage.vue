@@ -90,18 +90,18 @@ function resetHeroParallax() {
     <section
       @mousemove="onHeroMouseMove"
       @mouseleave="resetHeroParallax"
-      class="relative overflow-hidden border-b border-slate-200/80 bg-[#FAF9F6]"
+      class="relative overflow-hidden border-b border-[#E7DFD3] bg-gradient-to-br from-[#FBF7F0] via-[#F9F1E7] to-[#F3E9DF]"
     >
       <!-- Drifting Ambient Gradient Orbs for Glass Refraction -->
       <div
-        class="pointer-events-none absolute -top-24 -right-16 w-[28rem] h-[28rem] rounded-full bg-rengoni-crimson/12 blur-3xl animate-orb-drift"
+        class="pointer-events-none absolute -top-24 -right-16 w-[28rem] h-[28rem] rounded-full bg-rengoni-crimson/15 blur-3xl animate-orb-drift"
       />
       <div
-        class="pointer-events-none absolute -bottom-28 -left-20 w-[26rem] h-[26rem] rounded-full bg-amber-400/16 blur-3xl animate-orb-drift"
+        class="pointer-events-none absolute -bottom-28 -left-20 w-[26rem] h-[26rem] rounded-full bg-[#F5B82E]/24 blur-3xl animate-orb-drift"
         style="animation-delay: -4s;"
       />
       <div
-        class="pointer-events-none absolute top-1/3 left-1/2 w-80 h-80 rounded-full bg-rengoni-purple/10 blur-3xl animate-orb-drift"
+        class="pointer-events-none absolute top-1/3 left-1/2 w-80 h-80 rounded-full bg-[#8B2CF5]/12 blur-3xl animate-orb-drift"
         style="animation-delay: -8s;"
       />
 
@@ -282,7 +282,7 @@ function resetHeroParallax() {
     </section>
 
     <!-- Kinetic Broadcast Cultural Marquee -->
-    <div class="bg-slate-900 text-slate-200 py-3.5 overflow-hidden border-b border-slate-800">
+    <div class="bg-[#131024] text-[#EFEAF8] py-3.5 overflow-hidden border-b border-[#2A2246]">
       <div class="animate-marquee flex items-center gap-8 text-xs font-semibold uppercase tracking-[0.2em]">
         <template v-for="loop in 2" :key="loop">
           <span
@@ -291,14 +291,14 @@ function resetHeroParallax() {
             class="inline-flex items-center gap-8 whitespace-nowrap"
           >
             <span>{{ item }}</span>
-            <Radio class="w-3.5 h-3.5 text-rengoni-crimson" />
+            <Radio class="w-3.5 h-3.5 text-[#F5B82E]" />
           </span>
         </template>
       </div>
     </div>
 
     <!-- Animated Broadcast Milestones & Glass Pillars -->
-    <section class="relative overflow-hidden bg-white/80 border-b border-slate-200/80">
+    <section class="relative overflow-hidden bg-[#F5EFE6]/80 border-b border-[#E7DFD3]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <!-- Glassmorphic Milestone Counters -->
         <div
@@ -429,7 +429,7 @@ function resetHeroParallax() {
     </section>
 
     <!-- Complete Interactive Programme Showcase (All Programmes on Homepage) -->
-    <section id="all-programmes" class="relative overflow-hidden py-16 bg-[#FAF9F6] scroll-mt-24">
+    <section id="all-programmes" class="relative overflow-hidden py-16 bg-[#FBF7F0] scroll-mt-24">
       <div
         class="pointer-events-none absolute top-24 right-0 w-96 h-96 rounded-full bg-rengoni-crimson/6 blur-3xl animate-orb-drift"
       />
@@ -472,7 +472,7 @@ function resetHeroParallax() {
               class="spring-hover px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer"
               :class="
                 selectedCategory === 'all'
-                  ? 'bg-slate-900 text-white shadow-md scale-[1.03]'
+                  ? 'bg-[#181326] text-white shadow-md scale-[1.03]'
                   : 'bg-white/75 text-slate-700 hover:bg-white'
               "
             >
@@ -537,7 +537,7 @@ function resetHeroParallax() {
     </section>
 
     <!-- Official RMA 2025/26 Frosted Dark Glass Spotlight -->
-    <section class="relative overflow-hidden py-16 bg-slate-950 text-white">
+    <section class="relative overflow-hidden py-16 bg-gradient-to-br from-[#131024] via-[#1C1435] to-[#261230] text-white">
       <div
         class="pointer-events-none absolute -top-16 left-1/4 w-80 h-80 rounded-full bg-rengoni-crimson/25 blur-3xl animate-orb-drift"
       />
@@ -585,7 +585,7 @@ function resetHeroParallax() {
     </section>
 
     <!-- Latest Announcements & Updates -->
-    <section class="py-16 bg-white border-b border-slate-200/80">
+    <section class="py-16 bg-[#FBF7F0] border-b border-[#E7DFD3]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           v-reveal="{ variant: 'left' }"
@@ -658,7 +658,7 @@ function resetHeroParallax() {
     </section>
 
     <!-- Corporate & Advertiser Inquiry Glass Callout -->
-    <section class="relative overflow-hidden py-16 bg-[#F1EFEA]">
+    <section class="relative overflow-hidden py-16 bg-gradient-to-br from-[#F4ECE0] via-[#F8F1E7] to-[#EFE4D6]">
       <div
         class="pointer-events-none absolute -bottom-16 left-1/3 w-72 h-72 rounded-full bg-amber-400/20 blur-3xl animate-orb-drift"
       />
@@ -676,7 +676,7 @@ function resetHeroParallax() {
           <div class="pt-2">
             <RouterLink
               to="/contact"
-              class="spring-hover inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-rengoni-crimson shadow-md"
+              class="spring-hover inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#181326] text-white text-sm font-semibold hover:bg-rengoni-crimson shadow-md"
             >
               <span>Contact Corporate Desk</span>
               <ArrowRight class="w-4 h-4" />

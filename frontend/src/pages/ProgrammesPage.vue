@@ -29,7 +29,7 @@ const filteredProgrammes = computed(() => {
 
 <template>
   <MainLayout>
-    <section class="bg-white border-b border-slate-200/80 py-12">
+    <section class="bg-white border-b border-[#E7DFD3] py-12">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-rengoni-crimson">
           {{ isAssamese ? 'অনুষ্ঠান সূচী' : 'Broadcast Catalogue' }}
@@ -54,8 +54,8 @@ const filteredProgrammes = computed(() => {
               class="px-3.5 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer"
               :class="
                 selectedCategory === 'all'
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-[#F1EFEA] text-slate-700 hover:bg-slate-200'
+                  ? 'bg-[#181326] text-white'
+                  : 'bg-[#F3ECE1] text-slate-700 hover:bg-slate-200'
               "
             >
               {{ isAssamese ? 'সকলো' : 'All Programmes' }}
@@ -69,7 +69,7 @@ const filteredProgrammes = computed(() => {
               :class="
                 selectedCategory === cat.slug
                   ? 'bg-rengoni-crimson text-white'
-                  : 'bg-[#F1EFEA] text-slate-700 hover:bg-slate-200'
+                  : 'bg-[#F3ECE1] text-slate-700 hover:bg-slate-200'
               "
             >
               {{ isAssamese ? cat.nameAs : cat.name }}
@@ -82,14 +82,14 @@ const filteredProgrammes = computed(() => {
               v-model="searchQuery"
               type="search"
               :placeholder="isAssamese ? 'অনুষ্ঠান বিচাৰক...' : 'Search programmes...'"
-              class="w-full pl-9 pr-4 py-2 rounded-md border border-slate-300 bg-[#FAF9F6] text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-rengoni-crimson/30 focus:border-rengoni-crimson"
+              class="w-full pl-9 pr-4 py-2 rounded-md border border-slate-300 bg-[#FBF7F0] text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-rengoni-crimson/30 focus:border-rengoni-crimson"
             />
           </div>
         </div>
       </div>
     </section>
 
-    <section class="py-12 bg-[#FAF9F6]">
+    <section class="py-12 bg-[#FBF7F0]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           v-if="filteredProgrammes.length"
@@ -110,7 +110,7 @@ const filteredProgrammes = computed(() => {
           <button
             type="button"
             @click="selectedCategory = 'all'; searchQuery = ''"
-            class="mt-4 px-4 py-2 rounded-md bg-slate-900 text-white text-sm font-medium cursor-pointer"
+            class="mt-4 px-4 py-2 rounded-md bg-[#181326] text-white text-sm font-medium cursor-pointer"
           >
             Reset Filters
           </button>

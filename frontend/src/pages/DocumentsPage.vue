@@ -9,7 +9,7 @@ const { isAssamese } = useLocale()
 
 <template>
   <MainLayout>
-    <section class="bg-white border-b border-slate-200/80 py-12">
+    <section class="bg-white border-b border-[#E7DFD3] py-12">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-rengoni-crimson">
           Official Downloads
@@ -23,7 +23,7 @@ const { isAssamese } = useLocale()
       </div>
     </section>
 
-    <section class="py-12 bg-[#FAF9F6]">
+    <section class="py-12 bg-[#FBF7F0]">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         <div
           v-for="doc in documents"
@@ -55,7 +55,7 @@ const { isAssamese } = useLocale()
             :href="doc.fileUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-slate-900 text-white text-sm font-semibold hover:bg-rengoni-crimson transition-colors shrink-0"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-[#181326] text-white text-sm font-semibold hover:bg-rengoni-crimson transition-colors shrink-0"
           >
             <FileDown class="w-4 h-4" />
             <span>Download PDF</span>

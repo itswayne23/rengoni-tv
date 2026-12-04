@@ -5,13 +5,14 @@
   --font-serif: "Instrument Serif", Georgia, serif;
 
   --color-rengoni-crimson: #E50949;
-  --color-rengoni-crimson-dark: #B8063A;
-  --color-rengoni-gold: #D97706;
+  --color-rengoni-crimson-dark: #C2053D;
+  --color-rengoni-gold: #D48806;
   --color-rengoni-amber: #F5B82E;
-  --color-rengoni-purple: #6D28D9;
-  --color-rengoni-ink: #0F172A;
-  --color-rengoni-ivory: #FAF9F6;
-  --color-rengoni-stone: #F1EFEA;
+  --color-rengoni-purple: #8B2CF5;
+  --color-rengoni-ink: #181326;
+  --color-rengoni-plum: #131024;
+  --color-rengoni-ivory: #FBF7F0;
+  --color-rengoni-stone: #F3ECE1;
 }
 
 html {
@@ -58,23 +59,23 @@ html {
 
 /* Glassmorphic Surfaces */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.68);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 252, 247, 0.76);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow:
-    0 10px 35px -10px rgba(15, 23, 42, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    0 12px 36px -12px rgba(24, 19, 38, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .glass-panel-dark {
-  background: rgba(15, 23, 42, 0.76);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(135deg, rgba(24, 18, 46, 0.88), rgba(38, 17, 46, 0.84));
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(245, 184, 46, 0.2);
   box-shadow:
-    0 20px 45px -15px rgba(2, 6, 23, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 22px 48px -15px rgba(10, 7, 22, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 /* Floating, Bounce & Ambient Orb Keyframes */

@@ -45,7 +45,7 @@ onUnmounted(() => {
       type="button"
       @click="scrollToTop"
       aria-label="Back to top"
-      class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-slate-900 text-white shadow-lg border border-slate-700/80 flex items-center justify-center hover:bg-rengoni-crimson hover:-translate-y-1 transition-all cursor-pointer"
+      class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-[#181326] text-white shadow-xl border border-[#F5B82E]/35 flex items-center justify-center hover:bg-rengoni-crimson hover:-translate-y-1 transition-all cursor-pointer"
     >
       <ArrowUp class="w-4 h-4" />
     </button>
