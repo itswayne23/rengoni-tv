@@ -30,8 +30,9 @@ class DatabaseSeeder extends Seeder
         }
 
         $catalogPath = database_path('data/programmes.json');
-        if (file_exists($catalogPath) && Programme::count() === 0) {
-            $items = json_decode(file_get_contents($catalogPath), true) ?? [];
+        if (file_exists($catalogPath)) {
+            $raw = ltrim(file_get_contents($catalogPath), "\xEF\xBB\xBF");
+            $items = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
             $heroSlugs = [
                 'bal-krishna' => 1,
                 'beharbari-outpost' => 2,

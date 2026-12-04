@@ -151,7 +151,7 @@ export function useBroadcasterStore() {
       }>('/api/bootstrap')
 
       apiOnline.value = true
-      if (Array.isArray(data.programmes) && data.programmes.length) {
+      if (Array.isArray(data.programmes)) {
         programmes.value = data.programmes
       }
       if (Array.isArray(data.announcements)) announcements.value = data.announcements

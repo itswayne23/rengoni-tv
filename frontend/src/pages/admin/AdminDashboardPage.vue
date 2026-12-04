@@ -522,7 +522,12 @@ async function handleLogout() {
                 :key="prog.id"
                 class="spring-hover glass-panel rounded-2xl overflow-hidden flex flex-col"
               >
-                <img :src="prog.posterUrl || brandLogoSrc" :alt="prog.title" class="w-full aspect-video object-cover bg-slate-100" />
+                <img
+                  :src="prog.posterUrl || brandLogoSrc"
+                  :alt="prog.title"
+                  class="w-full aspect-video bg-slate-100"
+                  :class="prog.posterUrl ? 'object-cover' : 'object-contain p-6'"
+                />
                 <div class="p-4 flex-1 flex flex-col justify-between gap-3">
                   <div>
                     <div class="flex items-center justify-between text-[11px] font-semibold">
