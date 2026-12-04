@@ -144,23 +144,23 @@ function onGridMouseMove(e: MouseEvent) {
           <div
             class="pointer-events-none absolute -inset-[100%] bg-[conic-gradient(from_0deg,#E50949,#8B2CF5,#F5B82E,#E50949)] animate-spin-slow opacity-75"
           />
-          <div class="relative overflow-hidden rounded-[22px] glass-panel px-7 py-6 sm:px-10 sm:py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div class="relative overflow-hidden rounded-[22px] glass-panel px-6 py-6 sm:px-8 lg:px-10 lg:py-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-6">
             <div
               class="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/75 to-transparent animate-light-sweep"
             />
-            <div class="flex items-center gap-5 sm:gap-7 relative z-10">
+            <div class="flex items-center gap-4 sm:gap-6 relative z-10 min-w-0">
               <div class="animate-soft-bounce shrink-0">
                 <img
                   :src="brandLogoSrc"
                   alt="Rengoni TV Brand Emblem"
-                  class="h-16 sm:h-20 w-auto object-contain drop-shadow-sm"
+                  class="h-14 sm:h-16 lg:h-20 w-auto object-contain drop-shadow-sm"
                 />
               </div>
-              <div class="border-l border-slate-300/80 pl-5 sm:pl-7">
-                <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.24em] text-rengoni-crimson">
+              <div class="border-l border-slate-300/80 pl-4 sm:pl-6 min-w-0">
+                <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-rengoni-crimson">
                   {{ isAssamese ? 'ৰেঙণি টিভি • অসম' : 'Rengoni TV • Assam' }}
                 </p>
-                <p class="font-serif text-xl sm:text-3xl text-[#181326] mt-1 leading-snug">
+                <p class="font-serif text-lg sm:text-2xl lg:text-3xl text-[#181326] mt-1 leading-snug">
                   {{
                     isAssamese
                       ? '৩ জুন ২০১৩ ৰ পৰা অসমীয়া মনোৰঞ্জনৰ সম্প্ৰচাৰ'

@@ -16,7 +16,7 @@ const { isAssamese } = useLocale()
 const spotlightShows = computed(() => {
   const slugs = [
     'beharbari-outpost',
-    'henguliya',
+    'deuta',
     'bal-krishna',
     'grihini-superstar-season-2',
   ]
@@ -80,8 +80,8 @@ const activeShow = computed(() => spotlightShows.value[activeIdx.value] ?? spotl
         </div>
       </Transition>
 
-      <!-- Interactive Highlighted Show Switcher Thumbnails -->
-      <div class="grid grid-cols-4 gap-2.5">
+      <!-- Interactive Highlighted Show Switcher Thumbnails (2x2 on mobile, 4-col on sm+) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <button
           v-for="(show, idx) in spotlightShows"
           :key="show.id"

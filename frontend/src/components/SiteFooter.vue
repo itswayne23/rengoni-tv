@@ -120,7 +120,7 @@ const logoSrc = `${import.meta.env.BASE_URL}images/rengoni-logo.png`
       </div>
 
       <div
-        class="mt-12 pt-6 border-t border-[#282142] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9C93B0] sm:pr-14"
+        class="mt-12 pt-6 border-t border-[#282142] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9C93B0] pr-14"
       >
         <p>© {{ year }} Rengoni TV (A M Television Pvt. Ltd.). All rights reserved.</p>
         <p>Assamese General Entertainment Broadcaster</p>
