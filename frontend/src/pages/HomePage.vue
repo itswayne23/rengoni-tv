@@ -29,7 +29,7 @@ const searchQuery = ref<string>('')
 const categoryCounts = computed(() => {
   const counts: Record<string, number> = { all: programmes.length }
   for (const p of programmes) {
-    counts[p.categorySlug] = (counts[p.categorySlug] ?? 0) + 1
+    counts[p.section] = (counts[p.section] ?? 0) + 1
   }
   return counts
 })
@@ -40,7 +40,7 @@ const visibleProgrammes = computed(() => {
     .sort((a, b) => a.displayOrder - b.displayOrder)
     .filter((p) => {
       const matchesCategory =
-        selectedCategory.value === 'all' || p.categorySlug === selectedCategory.value
+        selectedCategory.value === 'all' || p.section === selectedCategory.value
       const matchesSearch =
         !query ||
         p.title.toLowerCase().includes(query) ||
@@ -49,6 +49,13 @@ const visibleProgrammes = computed(() => {
       return matchesCategory && matchesSearch
     })
 })
+
+const tvSerials = computed(() =>
+  visibleProgrammes.value.filter((p) => p.section === 'tv-serials'),
+)
+const realityShows = computed(() =>
+  visibleProgrammes.value.filter((p) => p.section === 'reality-shows'),
+)
 
 const rmaDoc = documents[0]
 const latestAnnouncements = announcements.slice(0, 3)
@@ -395,7 +402,7 @@ function jumpToGenre(slug: string) {
     </section>
 
     <!-- Complete Interactive Programme Showcase (All Programmes on Homepage) -->
-    <section id="all-programmes" class="relative overflow-hidden py-16 bg-[#FBF7F0] scroll-mt-24">
+    <section id="all-programmes" class="relative overflow-x-clip py-16 bg-[#FBF7F0] scroll-mt-24">
       <div
         class="pointer-events-none absolute top-24 right-0 w-96 h-96 rounded-full bg-rengoni-crimson/6 blur-3xl animate-orb-drift"
       />
@@ -472,19 +479,58 @@ function jumpToGenre(slug: string) {
           </div>
         </div>
 
-        <!-- Animated Grid of All Programmes -->
-        <TransitionGroup
-          v-if="visibleProgrammes.length"
-          name="programme-grid"
-          tag="div"
-          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative"
-        >
-          <ProgrammeCard
-            v-for="programme in visibleProgrammes"
-            :key="programme.id"
-            :programme="programme"
-          />
-        </TransitionGroup>
+        <!-- Sectioned Programmes with Bidirectional Gather/Disperse Scroll Choreography -->
+        <div v-if="tvSerials.length || realityShows.length" class="space-y-16">
+          <!-- Section 1: TV Serials (Exact rengonitv.com Order) -->
+          <div v-if="tvSerials.length" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-[#E7DFD3] pb-4">
+              <div class="flex items-center gap-3">
+                <div class="p-2.5 rounded-xl bg-rose-50 text-rengoni-crimson">
+                  <Tv class="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 class="font-serif text-3xl text-[#181326]">
+                    {{ isAssamese ? 'টিভি ধাৰাবাহিক' : 'TV Serials' }}
+                  </h3>
+                  <p class="text-xs text-[#575068]">
+                    {{ tvSerials.length }} {{ isAssamese ? 'খন ধাৰাবাহিক' : 'Serials • Official Broadcast Order' }}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div v-for="(programme, idx) in tvSerials" :key="programme.id" v-assemble="idx">
+                <ProgrammeCard :programme="programme" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Reality Shows (Exact rengonitv.com Order) -->
+          <div v-if="realityShows.length" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-[#E7DFD3] pb-4">
+              <div class="flex items-center gap-3">
+                <div class="p-2.5 rounded-xl bg-amber-50 text-amber-700">
+                  <Sparkles class="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 class="font-serif text-3xl text-[#181326]">
+                    {{ isAssamese ? 'ৰিয়েলিটি শ্ব’' : 'Reality Shows' }}
+                  </h3>
+                  <p class="text-xs text-[#575068]">
+                    {{ realityShows.length }} {{ isAssamese ? 'টা অনুষ্ঠান' : 'Shows & Specials • Official Broadcast Order' }}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div v-for="(programme, idx) in realityShows" :key="programme.id" v-assemble="idx">
+                <ProgrammeCard :programme="programme" />
+              </div>
+            </div>
+          </div>
+        </div>
 
         <div
           v-else

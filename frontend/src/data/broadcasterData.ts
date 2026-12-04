@@ -10,56 +10,25 @@ import type {
 export const categories: Category[] = [
   {
     id: 1,
-    name: 'Drama & Serials',
-    nameAs: 'ধাৰাবাহিক আৰু নাটক',
-    slug: 'drama-serials',
-    description: 'Signature Assamese family dramas and primetime storytelling.',
+    name: 'TV Serials',
+    nameAs: 'টিভি ধাৰাবাহিক',
+    slug: 'tv-serials',
+    description: 'All 48 signature Assamese family dramas, comedies, and devotional serials in official order.',
     displayOrder: 1,
   },
   {
     id: 2,
-    name: 'Comedy & Satire',
-    nameAs: 'হাস্যৰস আৰু ব্যংগ',
-    slug: 'comedy-satire',
-    description: 'Beloved comedy serials rooted in Assamese everyday humour.',
+    name: 'Reality Shows',
+    nameAs: 'ৰিয়েলিটি শ্ব’',
+    slug: 'reality-shows',
+    description: 'All 12 talent hunts, dance battles, Bihu specials, and award ceremonies in official order.',
     displayOrder: 2,
-  },
-  {
-    id: 3,
-    name: 'Reality & Talent',
-    nameAs: 'ৰিয়েলিটি আৰু প্ৰতিভা',
-    slug: 'reality-talent',
-    description: 'Statewide talent showcases, dance battles, and family game shows.',
-    displayOrder: 3,
-  },
-  {
-    id: 9,
-    name: 'Bihu & Music',
-    nameAs: 'বিহু আৰু সংগীত',
-    slug: 'bihu-music',
-    description: 'Cultural music programmes celebrating Assam’s folk and modern heritage.',
-    displayOrder: 4,
-  },
-  {
-    id: 5,
-    name: 'Thriller & Crime',
-    nameAs: 'থ্ৰিলাৰ আৰু অপৰাধ',
-    slug: 'thriller-crime',
-    description: 'Investigative storytelling and suspense dramas.',
-    displayOrder: 5,
-  },
-  {
-    id: 7,
-    name: 'Devotional',
-    nameAs: 'ভক্তিমূলক',
-    slug: 'devotional',
-    description: 'Mythological and spiritual programmes for family viewing.',
-    displayOrder: 6,
   },
 ]
 
 export const programmes: Programme[] = programmesCatalog.map((p) => ({
   ...p,
+  section: p.section as 'tv-serials' | 'reality-shows',
   castList: Array.isArray(p.castList) ? p.castList : [p.castList],
 }))
 

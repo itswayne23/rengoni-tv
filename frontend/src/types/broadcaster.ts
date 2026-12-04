@@ -13,6 +13,8 @@ export interface Programme {
   id: number
   title: string
   slug: string
+  section: 'tv-serials' | 'reality-shows'
+  sectionLabel: string
   categoryId: number
   categoryName: string
   categorySlug: string

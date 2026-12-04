@@ -93,6 +93,7 @@ const relatedProgrammes = computed(() => {
 
           <div class="flex flex-wrap items-center gap-3 pt-2">
             <a
+              v-if="programme.youtubePlaylistUrl"
               :href="programme.youtubePlaylistUrl"
               target="_blank"
               rel="noopener noreferrer"
