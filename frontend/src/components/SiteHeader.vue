@@ -7,6 +7,7 @@ import { useLocale } from '@/composables/useLocale'
 const route = useRoute()
 const mobileOpen = ref(false)
 const { isAssamese, toggleLocale } = useLocale()
+const logoSrc = `${import.meta.env.BASE_URL}images/rengoni-logo.png`
 
 const navLinks = [
   { to: '/', label: 'Home', labelAs: 'গৃহপৃষ্ঠা' },
@@ -66,7 +67,7 @@ function isActive(path: string) {
       <div class="h-18 flex items-center justify-between gap-6">
         <RouterLink to="/" class="flex items-center gap-3 shrink-0 group">
           <img
-            src="/images/rengoni-logo.png"
+            :src="logoSrc"
             alt="Rengoni TV"
             class="h-10 w-auto object-contain"
           />
@@ -119,24 +120,26 @@ function isActive(path: string) {
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div
-      v-if="mobileOpen"
-      class="lg:hidden border-t border-slate-200 bg-[#FAF9F6] px-4 py-4 space-y-1"
-    >
-      <RouterLink
-        v-for="link in navLinks"
-        :key="link.to"
-        :to="link.to"
-        @click="mobileOpen = false"
-        class="block px-3 py-2.5 rounded-md text-sm font-medium"
-        :class="
-          isActive(link.to)
-            ? 'text-rengoni-crimson bg-rose-50 font-semibold'
-            : 'text-slate-700 hover:bg-slate-100'
-        "
+    <Transition name="slide-down">
+      <div
+        v-if="mobileOpen"
+        class="lg:hidden border-t border-slate-200 bg-[#FAF9F6] px-4 py-4 space-y-1"
       >
-        {{ isAssamese ? link.labelAs : link.label }}
-      </RouterLink>
-    </div>
+        <RouterLink
+          v-for="link in navLinks"
+          :key="link.to"
+          :to="link.to"
+          @click="mobileOpen = false"
+          class="block px-3 py-2.5 rounded-md text-sm font-medium"
+          :class="
+            isActive(link.to)
+              ? 'text-rengoni-crimson bg-rose-50 font-semibold'
+              : 'text-slate-700 hover:bg-slate-100'
+          "
+        >
+          {{ isAssamese ? link.labelAs : link.label }}
+        </RouterLink>
+      </div>
+    </Transition>
   </header>
 </template>

@@ -8,20 +8,26 @@ defineProps<{
   programme: Programme
 }>()
 
-const tiltStyle = ref<string>('transform: perspective(900px) rotateX(0deg) rotateY(0deg);')
+const tiltStyle = ref('transform: perspective(900px) rotateX(0deg) rotateY(0deg);')
+const glareStyle = ref('opacity: 0;')
+const imgFailed = ref(false)
+const fallbackLogo = `${import.meta.env.BASE_URL}images/rengoni-logo.png`
 
 function onMouseMove(e: MouseEvent) {
   const card = e.currentTarget as HTMLElement
   const rect = card.getBoundingClientRect()
-  const x = (e.clientX - rect.left) / rect.width - 0.5
-  const y = (e.clientY - rect.top) / rect.height - 0.5
-  const rotateY = (x * 6).toFixed(2)
-  const rotateX = (-y * 6).toFixed(2)
-  tiltStyle.value = `transform: perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px);`
+  const px = (e.clientX - rect.left) / rect.width
+  const py = (e.clientY - rect.top) / rect.height
+  const rotateY = ((px - 0.5) * 7).toFixed(2)
+  const rotateX = (-(py - 0.5) * 7).toFixed(2)
+
+  tiltStyle.value = `transform: perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px);`
+  glareStyle.value = `opacity: 1; background: radial-gradient(circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 62%);`
 }
 
 function onMouseLeave() {
   tiltStyle.value = 'transform: perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px);'
+  glareStyle.value = 'opacity: 0;'
 }
 </script>
 
@@ -30,11 +36,17 @@ function onMouseLeave() {
     @mousemove="onMouseMove"
     @mouseleave="onMouseLeave"
     :style="tiltStyle"
-    class="group relative bg-white rounded-xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl hover:border-rengoni-crimson/40 transition-all duration-300 ease-out flex flex-col will-change-transform"
+    class="group relative bg-white rounded-xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-2xl hover:border-rengoni-crimson/40 transition-all duration-300 ease-out flex flex-col will-change-transform"
   >
-    <!-- Subtle Top Gradient Accent Bar on Hover -->
+    <!-- Animated Top Broadcast Spectrum Bar -->
     <div
-      class="h-0.5 w-full bg-gradient-to-r from-rengoni-crimson via-rengoni-purple to-rengoni-amber opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+      class="h-1 w-full bg-gradient-to-r from-rengoni-crimson via-rengoni-purple to-rengoni-amber animate-gradient-shimmer opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+    />
+
+    <!-- Magnetic Specular Glare Overlay -->
+    <div
+      class="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
+      :style="glareStyle"
     />
 
     <RouterLink
@@ -42,17 +54,24 @@ function onMouseLeave() {
       class="block aspect-video bg-slate-100 overflow-hidden relative"
     >
       <img
-        :src="programme.posterUrl"
+        :src="imgFailed ? fallbackLogo : programme.posterUrl"
         :alt="programme.title"
-        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+        @error="imgFailed = true"
+        class="w-full h-full transition-transform duration-500 ease-out"
+        :class="imgFailed ? 'object-contain p-8 bg-slate-100' : 'object-cover ken-burns-hover'"
         loading="lazy"
       />
       <div
-        class="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
       />
+      <span
+        class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-slate-950/80 text-white text-[10px] font-semibold tracking-wider uppercase opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 backdrop-blur-xs"
+      >
+        Explore Programme
+      </span>
     </RouterLink>
 
-    <div class="p-5 flex-1 flex flex-col">
+    <div class="p-5 flex-1 flex flex-col relative z-20">
       <div class="flex items-center justify-between gap-2 text-xs mb-2">
         <span class="font-semibold uppercase tracking-wider text-rengoni-crimson">
           {{ programme.categoryName }}

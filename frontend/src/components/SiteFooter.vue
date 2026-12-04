@@ -5,6 +5,7 @@ import { useLocale } from '@/composables/useLocale'
 
 const { isAssamese } = useLocale()
 const year = new Date().getFullYear()
+const logoSrc = `${import.meta.env.BASE_URL}images/rengoni-logo.png`
 </script>
 
 <template>
@@ -15,7 +16,7 @@ const year = new Date().getFullYear()
         <div class="space-y-4">
           <div class="flex items-center gap-3">
             <img
-              src="/images/rengoni-logo.png"
+              :src="logoSrc"
               alt="Rengoni TV"
               class="h-10 w-auto object-contain bg-white/95 rounded px-2 py-1"
             />

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, onMounted } from 'vue'
+import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
   ArrowRight,
@@ -15,6 +15,7 @@ import {
 } from '@lucide/vue'
 import MainLayout from '@/layouts/MainLayout.vue'
 import ProgrammeCard from '@/components/ProgrammeCard.vue'
+import AnimatedCounter from '@/components/AnimatedCounter.vue'
 import { useLocale } from '@/composables/useLocale'
 import { announcements, categories, documents, programmes } from '@/data/broadcasterData'
 
@@ -55,47 +56,62 @@ const marqueeItems = [
   'Launched 3 June 2013',
   '57+ Original Assamese Productions',
   'Rengoni Music Awards (RGMA) 2025/26',
-  'Guwahati, Assam',
+  'Ulubari, Guwahati, Assam',
   'Official YouTube Archives',
 ]
 
-// Animated broadcast stats
-const statCount = ref(0)
-onMounted(() => {
-  const target = programmes.length
-  const duration = 900
-  const start = performance.now()
-  function step(now: number) {
-    const progress = Math.min((now - start) / duration, 1)
-    statCount.value = Math.round(progress * target)
-    if (progress < 1) requestAnimationFrame(step)
-  }
-  requestAnimationFrame(step)
-})
+// Interactive Hero Parallax & Cursor Spotlight
+const heroX = ref(0)
+const heroY = ref(0)
+const spotlightX = ref(50)
+const spotlightY = ref(35)
+
+function onHeroMouseMove(e: MouseEvent) {
+  const el = e.currentTarget as HTMLElement
+  const rect = el.getBoundingClientRect()
+  const nx = (e.clientX - rect.left) / rect.width
+  const ny = (e.clientY - rect.top) / rect.height
+  heroX.value = (nx - 0.5) * 18
+  heroY.value = (ny - 0.5) * 14
+  spotlightX.value = Math.round(nx * 100)
+  spotlightY.value = Math.round(ny * 100)
+}
+
+function resetHeroParallax() {
+  heroX.value = 0
+  heroY.value = 0
+}
 </script>
 
 <template>
   <MainLayout>
-    <!-- Brand-Led Animated Editorial Hero -->
-    <section class="relative overflow-hidden border-b border-slate-200/80 bg-[#FAF9F6]">
-      <!-- Subtle Ambient Glow -->
+    <!-- Brand-Led Interactive Editorial Hero -->
+    <section
+      @mousemove="onHeroMouseMove"
+      @mouseleave="resetHeroParallax"
+      class="relative overflow-hidden border-b border-slate-200/80 bg-[#FAF9F6]"
+    >
+      <!-- Cursor-Reactive Ambient Spotlight -->
       <div
-        class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-rengoni-crimson/8 blur-3xl"
-      />
-      <div
-        class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-amber-400/10 blur-3xl"
+        class="pointer-events-none absolute inset-0 transition-opacity duration-500"
+        :style="{
+          background: `radial-gradient(620px circle at ${spotlightX}% ${spotlightY}%, rgba(229, 9, 73, 0.07), rgba(245, 184, 46, 0.06) 40%, transparent 72%)`,
+        }"
       />
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div class="lg:col-span-6 space-y-6">
+            <!-- Live Broadcast Waveform Badge -->
             <div
               v-reveal="{ delay: 0, variant: 'down' }"
-              class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold uppercase tracking-wider"
+              class="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold uppercase tracking-wider"
             >
-              <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rengoni-crimson opacity-75" />
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-rengoni-crimson" />
+              <span class="inline-flex items-end gap-0.5 h-3" aria-hidden="true">
+                <span class="w-0.5 h-3 bg-rengoni-crimson rounded-full wave-bar" />
+                <span class="w-0.5 h-3 bg-rengoni-crimson rounded-full wave-bar wave-bar-delay-1" />
+                <span class="w-0.5 h-3 bg-amber-600 rounded-full wave-bar wave-bar-delay-2" />
+                <span class="w-0.5 h-3 bg-rengoni-crimson rounded-full wave-bar wave-bar-delay-3" />
               </span>
               <span>
                 {{
@@ -128,7 +144,7 @@ onMounted(() => {
             >
               {{
                 isAssamese
-                  ? 'ৰেঙণি টিভিয়ে প্ৰতিদিনে অসমৰ ঘৰে ঘৰে মৌলিক ধাৰাবাহিক, হাস্যৰস, ৰিয়েলিটি শ্ব’ আৰু সাংস্কৃতিক অনুষ্ঠান আগবঢ়াই আহিছে।'
+                  ? 'এ এম টেলিভিছন প্ৰাইভেট লিমিটেডৰ অধীনত ৰেঙণি টিভিয়ে প্ৰতিদিনে অসমৰ ঘৰে ঘৰে মৌলিক ধাৰাবাহিক, হাস্যৰস, ৰিয়েলিটি শ্ব’ আৰু সাংস্কৃতিক অনুষ্ঠান আগবঢ়াই আহিছে।'
                   : 'Owned by A M Television Pvt. Ltd., Rengoni TV brings beloved family dramas, satirical comedy, statewide talent stages, and Bihu celebrations to households across Northeast India.'
               }}
             </p>
@@ -136,9 +152,9 @@ onMounted(() => {
             <div v-reveal="{ delay: 240, variant: 'up' }" class="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href="#all-programmes"
-                class="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-rengoni-crimson text-white text-sm font-semibold hover:bg-rengoni-crimson-dark hover:-translate-y-0.5 transition-all shadow-sm"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-rengoni-crimson text-white text-sm font-semibold hover:bg-rengoni-crimson-dark hover:-translate-y-0.5 hover:shadow-lg transition-all shadow-sm"
               >
-                <span>{{ isAssamese ? 'সকলো অনুষ্ঠান চাওক' : `Explore All ${programmes.length} Programmes` }}</span>
+                <span>{{ isAssamese ? `সকলো অনুষ্ঠান (${programmes.length})` : `Explore All ${programmes.length} Programmes` }}</span>
                 <ArrowRight class="w-4 h-4" />
               </a>
 
@@ -151,71 +167,95 @@ onMounted(() => {
             </div>
           </div>
 
-          <!-- Floating Editorial Broadcast Mosaic -->
+          <!-- Parallax Floating Editorial Broadcast Mosaic -->
           <div class="lg:col-span-6">
             <div class="grid grid-cols-2 gap-4">
-              <div class="space-y-4 animate-float-slow">
-                <RouterLink
-                  to="/programmes/beharbari-outpost"
-                  class="block rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-lg transition-shadow"
-                >
-                  <img
-                    src="https://rengonitv.com/wp-content/uploads/2024/08/BOP-Website-thumbnail.jpg"
-                    alt="Beharbari Outpost on Rengoni TV"
-                    class="w-full aspect-video object-cover"
-                  />
-                  <div class="p-3.5">
-                    <p class="text-[11px] font-semibold uppercase tracking-wider text-rengoni-crimson">
-                      Signature Comedy
-                    </p>
-                    <p class="font-serif text-lg text-slate-900 mt-0.5">Beharbari Outpost</p>
-                  </div>
-                </RouterLink>
+              <div
+                class="space-y-4 transition-transform duration-300 ease-out"
+                :style="{ transform: `translate3d(${heroX * 0.45}px, ${heroY * 0.45}px, 0)` }"
+              >
+                <div class="animate-float-slow">
+                  <RouterLink
+                    to="/programmes/beharbari-outpost"
+                    class="group block rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-xl transition-all"
+                  >
+                    <div class="overflow-hidden">
+                      <img
+                        src="https://rengonitv.com/wp-content/uploads/2024/08/BOP-Website-thumbnail.jpg"
+                        alt="Beharbari Outpost on Rengoni TV"
+                        class="w-full aspect-video object-cover ken-burns-hover"
+                      />
+                    </div>
+                    <div class="p-3.5">
+                      <p class="text-[11px] font-semibold uppercase tracking-wider text-rengoni-crimson">
+                        {{ isAssamese ? 'হাস্যৰস ধাৰাবাহিক' : 'Signature Comedy' }}
+                      </p>
+                      <p class="font-serif text-lg text-slate-900 mt-0.5 group-hover:text-rengoni-crimson transition-colors">
+                        Beharbari Outpost
+                      </p>
+                    </div>
+                  </RouterLink>
+                </div>
 
                 <div class="rounded-xl p-5 bg-slate-900 text-white shadow-sm">
                   <p class="text-xs uppercase tracking-wider text-amber-400 font-semibold">
-                    Original Productions
+                    {{ isAssamese ? 'মৌলিক অনুষ্ঠান' : 'Original Productions' }}
                   </p>
-                  <p class="font-serif text-3xl mt-1">{{ statCount }}+</p>
+                  <p class="font-serif text-3xl mt-1">
+                    <AnimatedCounter :target="programmes.length" suffix="+" />
+                  </p>
                   <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                    Serials, reality competitions, music specials, and devotional broadcasts.
+                    {{
+                      isAssamese
+                        ? 'ধাৰাবাহিক, ৰিয়েলিটি শ্ব’, সংগীত আৰু ভক্তিমূলক অনুষ্ঠান।'
+                        : 'Serials, reality competitions, music specials, and devotional broadcasts.'
+                    }}
                   </p>
                 </div>
               </div>
 
-              <div class="space-y-4 pt-6 animate-float-reverse">
-                <div class="rounded-xl p-5 bg-[#F1EFEA] border border-slate-200 shadow-xs">
-                  <p class="text-xs uppercase tracking-wider text-rengoni-crimson font-semibold">
-                    RMA 2025/26
-                  </p>
-                  <p class="font-serif text-xl text-slate-900 mt-1">
-                    Rengoni Music Awards
-                  </p>
+              <div
+                class="space-y-4 pt-6 transition-transform duration-300 ease-out"
+                :style="{ transform: `translate3d(${-heroX * 0.45}px, ${-heroY * 0.45}px, 0)` }"
+              >
+                <div class="animate-float-reverse space-y-4">
+                  <div class="rounded-xl p-5 bg-[#F1EFEA] border border-slate-200 shadow-xs">
+                    <p class="text-xs uppercase tracking-wider text-rengoni-crimson font-semibold">
+                      RMA 2025/26
+                    </p>
+                    <p class="font-serif text-xl text-slate-900 mt-1">
+                      {{ isAssamese ? 'ৰেঙণি সংগীত বঁটা' : 'Rengoni Music Awards' }}
+                    </p>
+                    <RouterLink
+                      to="/documents"
+                      class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-slate-900 hover:text-rengoni-crimson"
+                    >
+                      <span>{{ isAssamese ? 'পঞ্জীয়ন মুকলি' : 'Registration Open' }}</span>
+                      <ArrowRight class="w-3.5 h-3.5" />
+                    </RouterLink>
+                  </div>
+
                   <RouterLink
-                    to="/documents"
-                    class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-slate-900 hover:text-rengoni-crimson"
+                    to="/programmes/henguliya"
+                    class="group block rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-xl transition-all"
                   >
-                    <span>Registration Open</span>
-                    <ArrowRight class="w-3.5 h-3.5" />
+                    <div class="overflow-hidden">
+                      <img
+                        src="https://rengonitv.com/wp-content/uploads/2024/10/henguliya-website-1.jpg"
+                        alt="Henguliya on Rengoni TV"
+                        class="w-full aspect-video object-cover ken-burns-hover"
+                      />
+                    </div>
+                    <div class="p-3.5">
+                      <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">
+                        {{ isAssamese ? 'প্ৰাইমটাইম ধাৰাবাহিক' : 'Primetime Drama' }}
+                      </p>
+                      <p class="font-serif text-lg text-slate-900 mt-0.5 group-hover:text-rengoni-crimson transition-colors">
+                        Henguliya
+                      </p>
+                    </div>
                   </RouterLink>
                 </div>
-
-                <RouterLink
-                  to="/programmes/henguliya"
-                  class="block rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-lg transition-shadow"
-                >
-                  <img
-                    src="https://rengonitv.com/wp-content/uploads/2024/10/henguliya-website-1.jpg"
-                    alt="Henguliya on Rengoni TV"
-                    class="w-full aspect-video object-cover"
-                  />
-                  <div class="p-3.5">
-                    <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">
-                      Primetime Drama
-                    </p>
-                    <p class="font-serif text-lg text-slate-900 mt-0.5">Henguliya</p>
-                  </div>
-                </RouterLink>
               </div>
             </div>
           </div>
@@ -239,18 +279,64 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- Broadcaster Pillars -->
+    <!-- Animated Broadcast Milestones & Pillars -->
     <section class="bg-white border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <!-- Milestone Counters -->
+        <div
+          v-reveal="{ variant: 'up' }"
+          class="grid grid-cols-2 lg:grid-cols-4 gap-6 pb-10 mb-10 border-b border-slate-200/70"
+        >
+          <div>
+            <p class="font-serif text-3xl sm:text-4xl text-slate-950">
+              <AnimatedCounter :target="2013" />
+            </p>
+            <p class="text-xs uppercase tracking-wider text-slate-500 mt-1 font-semibold">
+              {{ isAssamese ? '৩ জুনত সম্প্ৰচাৰ আৰম্ভ' : 'Launched 3 June' }}
+            </p>
+          </div>
+          <div>
+            <p class="font-serif text-3xl sm:text-4xl text-rengoni-crimson">
+              <AnimatedCounter :target="programmes.length" suffix="+" />
+            </p>
+            <p class="text-xs uppercase tracking-wider text-slate-500 mt-1 font-semibold">
+              {{ isAssamese ? 'মৌলিক অনুষ্ঠান' : 'Original Programmes' }}
+            </p>
+          </div>
+          <div>
+            <p class="font-serif text-3xl sm:text-4xl text-slate-950">
+              <AnimatedCounter :target="categories.length" />
+            </p>
+            <p class="text-xs uppercase tracking-wider text-slate-500 mt-1 font-semibold">
+              {{ isAssamese ? 'মনোৰঞ্জন শিতান' : 'Programming Genres' }}
+            </p>
+          </div>
+          <div>
+            <p class="font-serif text-3xl sm:text-4xl text-amber-600">
+              24/7
+            </p>
+            <p class="text-xs uppercase tracking-wider text-slate-500 mt-1 font-semibold">
+              {{ isAssamese ? 'অসমীয়া টেলিভিছন সম্প্ৰচাৰ' : 'Assamese Broadcast' }}
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Broadcaster Pillars -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div v-reveal="{ delay: 0, variant: 'up' }" class="flex items-start gap-3.5">
             <div class="p-2.5 rounded-lg bg-rose-50 text-rengoni-crimson shrink-0">
               <Tv class="w-5 h-5" />
             </div>
             <div>
-              <h2 class="text-sm font-bold text-slate-900">Family-First Television</h2>
+              <h2 class="text-sm font-bold text-slate-900">
+                {{ isAssamese ? 'পৰিয়ালমুখী টেলিভিছন' : 'Family-First Television' }}
+              </h2>
               <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                Primetime serials, devotional stories, and weekend reality shows for every generation.
+                {{
+                  isAssamese
+                    ? 'প্ৰতিটো প্ৰজন্মৰ বাবে প্ৰাইমটাইম ধাৰাবাহিক, ভক্তিমূলক আৰু ৰিয়েলিটি শ্ব’।'
+                    : 'Primetime serials, devotional stories, and weekend reality shows for every generation.'
+                }}
               </p>
             </div>
           </div>
@@ -260,9 +346,15 @@ onMounted(() => {
               <Sparkles class="w-5 h-5" />
             </div>
             <div>
-              <h2 class="text-sm font-bold text-slate-900">Assamese Cultural Identity</h2>
+              <h2 class="text-sm font-bold text-slate-900">
+                {{ isAssamese ? 'অসমীয়া সাংস্কৃতিক পৰিচয়' : 'Assamese Cultural Identity' }}
+              </h2>
               <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                Rooted in Assam’s language, Bihu traditions, music, and regional storytelling.
+                {{
+                  isAssamese
+                    ? 'অসমৰ ভাষা, বিহু পৰম্পৰা, সংগীত আৰু আঞ্চলিক কাহিনীৰ সৈতে গভীৰ সম্পৰ্ক।'
+                    : 'Rooted in Assam’s language, Bihu traditions, music, and regional storytelling.'
+                }}
               </p>
             </div>
           </div>
@@ -272,9 +364,15 @@ onMounted(() => {
               <Video class="w-5 h-5" />
             </div>
             <div>
-              <h2 class="text-sm font-bold text-slate-900">Official YouTube Archives</h2>
+              <h2 class="text-sm font-bold text-slate-900">
+                {{ isAssamese ? 'আনুষ্ঠানিক ইউটিউব আৰ্কাইভ' : 'Official YouTube Archives' }}
+              </h2>
               <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                Every programme links directly to Rengoni TV’s verified YouTube playlists.
+                {{
+                  isAssamese
+                    ? 'প্ৰতিটো অনুষ্ঠান ৰেঙণি টিভিৰ আনুষ্ঠানিক ইউটিউব প্লেলিষ্টৰ সৈতে সংযুক্ত।'
+                    : 'Every programme links directly to Rengoni TV’s verified YouTube playlists.'
+                }}
               </p>
             </div>
           </div>
@@ -284,9 +382,15 @@ onMounted(() => {
               <Users class="w-5 h-5" />
             </div>
             <div>
-              <h2 class="text-sm font-bold text-slate-900">Advertiser & Partner Reach</h2>
+              <h2 class="text-sm font-bold text-slate-900">
+                {{ isAssamese ? 'বিজ্ঞাপন আৰু ব্ৰেণ্ড প্ৰসাৰ' : 'Advertiser & Partner Reach' }}
+              </h2>
               <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                Trusted media platform for regional and national brands across Northeast India.
+                {{
+                  isAssamese
+                    ? 'উত্তৰ-পূব ভাৰতৰ আঞ্চলিক আৰু ৰাষ্ট্ৰীয় ব্ৰেণ্ডৰ বাবে বিশ্বাসযোগ্য মাধ্যম।'
+                    : 'Trusted media platform for regional and national brands across Northeast India.'
+                }}
               </p>
             </div>
           </div>
@@ -335,7 +439,7 @@ onMounted(() => {
               class="px-3.5 py-2 rounded-md text-xs font-semibold transition-all duration-200 cursor-pointer"
               :class="
                 selectedCategory === 'all'
-                  ? 'bg-slate-900 text-white shadow-xs scale-[1.02]'
+                  ? 'bg-slate-900 text-white shadow-xs scale-[1.03]'
                   : 'bg-[#F1EFEA] text-slate-700 hover:bg-slate-200'
               "
             >
@@ -350,7 +454,7 @@ onMounted(() => {
               class="px-3.5 py-2 rounded-md text-xs font-semibold transition-all duration-200 cursor-pointer"
               :class="
                 selectedCategory === cat.slug
-                  ? 'bg-rengoni-crimson text-white shadow-xs scale-[1.02]'
+                  ? 'bg-rengoni-crimson text-white shadow-xs scale-[1.03]'
                   : 'bg-[#F1EFEA] text-slate-700 hover:bg-slate-200'
               "
             >

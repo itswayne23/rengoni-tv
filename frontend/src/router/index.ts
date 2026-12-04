@@ -9,7 +9,7 @@ import DocumentsPage from '@/pages/DocumentsPage.vue'
 import ContactPage from '@/pages/ContactPage.vue'
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', name: 'home', component: HomePage },
     { path: '/about', name: 'about', component: AboutPage },
