@@ -127,6 +127,19 @@ html {
   }
 }
 
+@keyframes rgSpinSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: rgSpinSlow 14s linear infinite;
+}
+
 .animate-float-slow {
   animation: rgFloatSlow 5.5s ease-in-out infinite;
 }
