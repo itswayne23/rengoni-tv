@@ -123,28 +123,28 @@ function jumpToGenre(slug: string) {
         <!-- Full-Width Animated Rengoni Brand Prism Glass Banner -->
         <div
           v-reveal="{ delay: 20, variant: 'bounce' }"
-          class="relative rounded-2xl p-[1.5px] overflow-hidden shadow-lg"
+          class="relative rounded-3xl p-[2px] overflow-hidden shadow-xl"
         >
           <div
-            class="pointer-events-none absolute -inset-[100%] bg-[conic-gradient(from_0deg,#E50949,#8B2CF5,#F5B82E,#E50949)] animate-spin-slow opacity-70"
+            class="pointer-events-none absolute -inset-[100%] bg-[conic-gradient(from_0deg,#E50949,#8B2CF5,#F5B82E,#E50949)] animate-spin-slow opacity-75"
           />
-          <div class="relative overflow-hidden rounded-[14px] glass-panel px-6 py-4 sm:px-8 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="relative overflow-hidden rounded-[22px] glass-panel px-7 py-6 sm:px-10 sm:py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div
               class="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/75 to-transparent animate-light-sweep"
             />
-            <div class="flex items-center gap-4 sm:gap-5 relative z-10">
+            <div class="flex items-center gap-5 sm:gap-7 relative z-10">
               <div class="animate-soft-bounce shrink-0">
                 <img
                   :src="brandLogoSrc"
                   alt="Rengoni TV Brand Emblem"
-                  class="h-12 sm:h-14 w-auto object-contain drop-shadow-sm"
+                  class="h-16 sm:h-20 w-auto object-contain drop-shadow-sm"
                 />
               </div>
-              <div class="border-l border-slate-300/80 pl-4 sm:pl-5">
-                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-rengoni-crimson">
+              <div class="border-l border-slate-300/80 pl-5 sm:pl-7">
+                <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.24em] text-rengoni-crimson">
                   {{ isAssamese ? 'ৰেঙণি টিভি • অসম' : 'Rengoni TV • Assam' }}
                 </p>
-                <p class="text-sm sm:text-base font-semibold text-[#181326] mt-0.5">
+                <p class="font-serif text-xl sm:text-3xl text-[#181326] mt-1 leading-snug">
                   {{
                     isAssamese
                       ? '৩ জুন ২০১৩ ৰ পৰা অসমীয়া মনোৰঞ্জনৰ সম্প্ৰচাৰ'
@@ -154,11 +154,10 @@ function jumpToGenre(slug: string) {
               </div>
             </div>
 
-            <div class="relative z-10 flex items-center gap-3 text-xs font-semibold text-[#575068]">
-              <span class="px-3 py-1.5 rounded-full bg-white/80 border border-[#E7DFD3]">
+            <div class="relative z-10 flex items-center text-xs sm:text-sm font-semibold text-[#575068] shrink-0">
+              <span class="px-4 py-2 rounded-full bg-white/85 border border-[#E7DFD3] shadow-xs">
                 {{ isAssamese ? 'এ এম টেলিভিছন প্ৰাইভেট লিমিটেড' : 'A M Television Pvt. Ltd. • Guwahati' }}
               </span>
-              <Sparkles class="w-5 h-5 text-amber-600 shrink-0 hidden md:block animate-pulse" />
             </div>
           </div>
         </div>
