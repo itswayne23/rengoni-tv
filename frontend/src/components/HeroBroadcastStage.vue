@@ -156,9 +156,9 @@ onUnmounted(stopTimer)
                 <span class="inline-block px-2.5 py-0.5 rounded-full bg-rengoni-crimson text-[10px] font-bold uppercase tracking-wider">
                   {{ activeShow.categoryName }}
                 </span>
-                <h3 class="font-serif text-2xl sm:text-3xl mt-1 leading-tight">
+                <h2 class="font-serif text-2xl sm:text-3xl mt-1 leading-tight">
                   {{ activeShow.title }}
-                </h3>
+                </h2>
                 <p class="text-xs text-slate-200 inline-flex items-center gap-1.5 mt-1">
                   <Calendar class="w-3.5 h-3.5 text-[#F5B82E]" />
                   <span>{{ activeShow.airSchedule }}</span>
